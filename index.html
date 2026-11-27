@@ -19,6 +19,7 @@
   <script src="js/content.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/simulators.js" defer></script>
+  <script src="js/fx.js" defer></script>
 </head>
 <body data-page="home">
 <main>
@@ -27,7 +28,7 @@
  <div class="container hero__in">
   <div>
    <span class="pill reveal is-in"><b>NEW</b> RCS messaging is now live</span>
-   <h1>Trustworthy high-volume <span class="grad">Bulk SMS</span> for businesses &amp; organisations</h1>
+   <h1>Trustworthy high-volume <span class="grad" data-rotate="Bulk SMS|WhatsApp|RCS Messaging|Voice Calls">Bulk SMS</span> for businesses &amp; organisations</h1>
    <p class="lead">Unlimited solutions to achieve your marketing goals. SMS, WhatsApp, RCS and voice calls from one reliable platform, with worldwide strategies for businesses that want to lead the way.</p>
    <div class="hero__cta"><a href="#studio" class="btn btn--primary btn--lg"><span data-icon="play"></span> Try the live demo</a><a href="contact.html" class="btn btn--ghost btn--lg">Get started</a></div>
    <div class="trust"><div><b><span data-count="2150">2,150</span>+</b><small>Active clients</small></div><div><b><span data-count="1000">1,000</span>+</b><small>Campaigns</small></div><div><b>99%</b><small>Uptime</small></div><div><b>24/7</b><small>Support</small></div></div>
@@ -58,11 +59,11 @@
   </div>
  </div>
 </section>
-<section class="testband" id="test"><div class="container testband__in">
+<section class="testband" id="test" data-fx-stream><div class="container testband__in">
   <div><h3><i>📲</i> Test our service, free</h3><p>Enter your mobile number and receive a real test SMS from SMS Wala in seconds.</p></div>
   <form class="testsms" novalidate><span>+91</span><input type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number" /><button type="submit">Send Test SMS <span data-icon="arrow" style="padding:0;color:#fff"></span></button></form>
   <p class="testsms__note" aria-live="polite"></p></div></section>
-<section class="section" id="studio"><div class="container">
+<section class="section" id="studio" data-fx-bubbles="12"><div class="container">
  <div class="head reveal"><span class="eyebrow">Live simulator</span><h2>Don't just read about it. <span class='grad'>Try it.</span></h2><p>Pick a channel, write your message and hit send. See exactly what your customers will see on their phone.</p></div>
  <div class="studio reveal" data-sims="sms,whatsapp,rcs,voice"></div>
 </div></section>
@@ -103,7 +104,7 @@
 </div></section>
 <section class="clients"><p>Trusted by leading institutions</p><div class="marquee"><div class="marquee__track">
  <span>FIITJEE</span><span>Shalby Hospitals</span><span>Mata Gujri College</span><span>JGU</span><span>GNU</span><span>JKBS</span><span>FIITJEE</span><span>Shalby Hospitals</span><span>Mata Gujri College</span><span>JGU</span><span>GNU</span><span>JKBS</span></div></div></section>
-<section class="section section--soft" style="padding-bottom:150px"><div class="container">
+<section class="section section--soft" data-fx-bubbles="10" style="padding-bottom:150px"><div class="container">
  <div class="head reveal"><span class="eyebrow">Reviews</span><h2>Loved by our clients</h2></div><div class="reviews" id="reviewsList"></div>
 </div></section>
 </main>

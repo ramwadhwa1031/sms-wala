@@ -85,7 +85,7 @@
   </div></header>`;
 
   const footer = `
-  <section class="cta-band"><div class="container cta-band__in">
+  <section class="cta-band"><div class="container cta-band__in" data-fx-stream>
     <div><h2>Ready to reach your customers?</h2><p>Talk to our team and go live today. Free setup, no hidden charges.</p></div>
     <div class="cta-band__btns"><a class="btn btn--white btn--lg js-wa">${icon("whatsapp")} WhatsApp us</a><a class="btn btn--outline-white btn--lg js-call">Call sales</a></div>
   </div></section>

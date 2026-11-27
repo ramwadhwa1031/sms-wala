@@ -74,3 +74,13 @@ Before switching, move WordPress to a subdomain (see "Send Test SMS" above) and 
 ## Preview locally
 
 Double-click `index.html`, or run `python -m http.server` in this folder and open http://localhost:8000.
+
+
+## Service videos (Home page)
+
+The 10-second clips live in `assets/videos/` as `name.mp4`, `name.webm` and a `name.jpg` poster
+(540x960, vertical). They play muted and on loop only while visible on screen.
+To change the list, edit `window.REELS` in `js/content.js`. To add your own clip, put `name.mp4`
+(and a `name.jpg` poster) in `assets/videos/` and add a line such as
+`{ video: "assets/videos/name", title: "My Service", link: "services.html" }`.
+If you don't have a `.webm`, the browser falls back to the `.mp4` automatically.

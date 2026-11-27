@@ -182,6 +182,37 @@
     mark(); restart();
   }
 
+  /* ---------------- Service videos ---------------- */
+  const rr = $("#reelsRow");
+  if (rr) {
+    const reels = window.REELS || [];
+    if (!reels.length) $("#reels")?.remove();
+    rr.innerHTML = reels.map((r) => `
+      <a class="reel reveal" href="${esc(r.link || "#")}">
+        <video muted loop playsinline preload="none" poster="${esc(r.video)}.jpg" aria-label="${esc(r.title)} video">
+          <source src="${esc(r.video)}.webm" type="video/webm" /><source src="${esc(r.video)}.mp4" type="video/mp4" />
+        </video>
+        <span class="reel__bar"><i></i></span>
+        <span class="reel__t"><b>${esc(r.title)}</b><small>Watch &amp; explore ${icon("arrow")}</small></span>
+      </a>`).join("");
+    const vids = $$("video", rr);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) {
+      const vio = new IntersectionObserver((en) => en.forEach((x) => {
+        const v = x.target;
+        if (x.isIntersecting) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); }
+        else v.pause();
+      }), { threshold: 0.35 });
+      vids.forEach((v) => {
+        vio.observe(v);
+        const bar = v.parentElement.querySelector(".reel__bar i");
+        v.addEventListener("timeupdate", () => { if (v.duration) bar.style.width = (v.currentTime / v.duration) * 100 + "%"; });
+      });
+    }
+    $("#reelsPrev")?.addEventListener("click", () => rr.scrollBy({ left: -rr.clientWidth * 0.8, behavior: "smooth" }));
+    $("#reelsNext")?.addEventListener("click", () => rr.scrollBy({ left: rr.clientWidth * 0.8, behavior: "smooth" }));
+  }
+
   /* ---------------- Reviews ---------------- */
   const rl = $("#reviewsList");
   if (rl) rl.innerHTML = (window.TESTIMONIALS || []).map((t) => `

@@ -82,6 +82,19 @@ window.ANNOUNCEMENTS = [
 ];
 
 /* --------------------------------------------------------------------------
+   SERVICE VIDEOS (Home page, under the announcements)
+   10-second clips in assets/videos/. Add your own: put name.mp4 (+ optional
+   name.webm and name.jpg poster) in that folder and add a line here.
+   -------------------------------------------------------------------------- */
+window.REELS = [
+  { video: "assets/videos/sms",        title: "Bulk SMS",        link: "transactional-sms.html" },
+  { video: "assets/videos/whatsapp",   title: "WhatsApp API",    link: "whatsapp.html" },
+  { video: "assets/videos/rcs",        title: "RCS Messaging",   link: "rcs-messaging.html" },
+  { video: "assets/videos/voice-call", title: "Voice Call & IVR", link: "voice-call.html" },
+  { video: "assets/videos/dlt",        title: "DLT Support",     link: "dlt-priority-support.html" },
+];
+
+/* --------------------------------------------------------------------------
    PRICING (from your current pricing page). Rates in paise, GST extra.
    -------------------------------------------------------------------------- */
 window.PRICING = {

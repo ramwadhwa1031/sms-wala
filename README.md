@@ -75,12 +75,14 @@ Before switching, move WordPress to a subdomain (see "Send Test SMS" above) and 
 
 Double-click `index.html`, or run `python -m http.server` in this folder and open http://localhost:8000.
 
+## Home hero video slider
 
-## Service videos (Home page)
+The top of the Home page is a full-width slider with one slide per service. Each slide plays a
+10-second clip from `assets/videos/` (`name.mp4`, `name.webm` and a `name.jpg` poster, 540x960
+vertical) and then moves to the next. Visitors can tap the tabs, swipe on mobile, use the arrow
+buttons, or pause it.
 
-The 10-second clips live in `assets/videos/` as `name.mp4`, `name.webm` and a `name.jpg` poster
-(540x960, vertical). They play muted and on loop only while visible on screen.
-To change the list, edit `window.REELS` in `js/content.js`. To add your own clip, put `name.mp4`
-(and a `name.jpg` poster) in `assets/videos/` and add a line such as
-`{ video: "assets/videos/name", title: "My Service", link: "services.html" }`.
+Edit `window.HERO_SLIDES` in `js/content.js` to change the text, colours, links or order. Wrap the
+words you want highlighted in the headline in `<em></em>`. To add your own clip, put `name.mp4`
+(and a `name.jpg` poster) in `assets/videos/` and add a slide with `video: "assets/videos/name"`.
 If you don't have a `.webm`, the browser falls back to the `.mp4` automatically.

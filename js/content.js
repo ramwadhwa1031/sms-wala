@@ -62,6 +62,13 @@ window.PANELS = [
    -------------------------------------------------------------------------- */
 window.ANNOUNCEMENTS = [
   {
+    image: "assets/announcements/election-offer.svg",   // sample offer, edit or remove
+    tag: "Election season",
+    title: "Election campaign packs: up to 30% off",
+    text: "Bulk SMS, voice calls and WhatsApp for candidates and parties. Reach every voter in your area with ready templates and a dedicated manager.",
+    button: { label: "Get election pack", link: "contact.html" },
+  },
+  {
     image: "assets/announcements/festive-offer.svg",
     tag: "Limited offer",
     title: "Festive Bonus: 20% extra SMS credits",
@@ -82,16 +89,68 @@ window.ANNOUNCEMENTS = [
 ];
 
 /* --------------------------------------------------------------------------
-   SERVICE VIDEOS (Home page, under the announcements)
-   10-second clips in assets/videos/. Add your own: put name.mp4 (+ optional
-   name.webm and name.jpg poster) in that folder and add a line here.
+   HOME HERO VIDEO SLIDER (top of the Home page)
+   One slide per service. Each plays its 10-second clip from assets/videos/
+   and then moves to the next. Wrap the words to highlight in <em></em>.
+   To add your own clip: put name.mp4 (+ optional name.webm and name.jpg
+   poster, 540 x 960 vertical) in assets/videos/ and add a slide here.
    -------------------------------------------------------------------------- */
-window.REELS = [
-  { video: "assets/videos/sms",        title: "Bulk SMS",        link: "transactional-sms.html" },
-  { video: "assets/videos/whatsapp",   title: "WhatsApp API",    link: "whatsapp.html" },
-  { video: "assets/videos/rcs",        title: "RCS Messaging",   link: "rcs-messaging.html" },
-  { video: "assets/videos/voice-call", title: "Voice Call & IVR", link: "voice-call.html" },
-  { video: "assets/videos/dlt",        title: "DLT Support",     link: "dlt-priority-support.html" },
+window.HERO_SLIDES = [
+  {
+    tab: "Bulk SMS", icon: "sms", color: "#25D366",
+    video: "assets/videos/sms",
+    eyebrow: "Transactional & promotional SMS",
+    title: "Reach every phone in India in <em>seconds</em>",
+    text: "OTPs, alerts and offers delivered to lakhs of customers, even on DND numbers, from one simple panel.",
+    points: ["DLT ready", "Free setup", "Live delivery reports"],
+    price: "From 8 paise / SMS",
+    link: "transactional-sms.html",
+    chips: ["OTP delivered in 1.2s", "48,520 sent today"],
+  },
+  {
+    tab: "WhatsApp", icon: "whatsapp", color: "#25D366",
+    video: "assets/videos/whatsapp",
+    eyebrow: "WhatsApp Business API",
+    title: "Sell where your customers <em>chat</em>",
+    text: "Bulk WhatsApp campaigns and the official Business API with images, buttons and instant auto-replies.",
+    points: ["Official API", "Buttons & media", "Chatbots"],
+    price: "From 8 paise / message",
+    link: "whatsapp.html",
+    chips: ["Auto-reply in 1 sec", "Coupon claimed"],
+  },
+  {
+    tab: "RCS", icon: "rcs", color: "#A78BFA",
+    video: "assets/videos/rcs",
+    eyebrow: "RCS Business Messaging",
+    title: "Turn every SMS into a <em>branded store</em>",
+    text: "Your logo, product cards and tap-to-buy buttons, right inside your customer's messages app.",
+    points: ["Verified sender", "Carousels", "No app needed"],
+    price: "Rich messages, no app download",
+    link: "rcs-messaging.html",
+    chips: ["Verified business", "Tap to buy"],
+  },
+  {
+    tab: "Voice Call", icon: "voice", color: "#FBBF24",
+    video: "assets/videos/voice-call",
+    eyebrow: "Bulk voice call & IVR",
+    title: "Your voice in <em>thousands of phones</em> at once",
+    text: "Recorded or text-to-speech calls in any language. Customers press 1 and you get a hot lead.",
+    points: ["Any language", "Press 1 leads", "IVR & toll-free"],
+    price: "Election & campaign ready",
+    link: "voice-call.html",
+    chips: ["Call answered", "Pressed 1 for sales"],
+  },
+  {
+    tab: "DLT Support", icon: "shield", color: "#38BDF8",
+    video: "assets/videos/dlt",
+    eyebrow: "DLT priority support",
+    title: "DLT registration, <em>done for you</em>",
+    text: "Our experts register your entity, sender IDs and templates, and fix rejections, so you go live faster.",
+    points: ["Entity & sender ID", "Template approvals", "Priority help"],
+    price: "Go live the same week",
+    link: "dlt-priority-support.html",
+    chips: ["Template approved", "Ready to send"],
+  },
 ];
 
 /* --------------------------------------------------------------------------

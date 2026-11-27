@@ -182,35 +182,96 @@
     mark(); restart();
   }
 
-  /* ---------------- Service videos ---------------- */
-  const rr = $("#reelsRow");
-  if (rr) {
-    const reels = window.REELS || [];
-    if (!reels.length) $("#reels")?.remove();
-    rr.innerHTML = reels.map((r) => `
-      <a class="reel reveal" href="${esc(r.link || "#")}">
-        <video muted loop playsinline preload="none" poster="${esc(r.video)}.jpg" aria-label="${esc(r.title)} video">
-          <source src="${esc(r.video)}.webm" type="video/webm" /><source src="${esc(r.video)}.mp4" type="video/mp4" />
-        </video>
-        <span class="reel__bar"><i></i></span>
-        <span class="reel__t"><b>${esc(r.title)}</b><small>Watch &amp; explore ${icon("arrow")}</small></span>
-      </a>`).join("");
-    const vids = $$("video", rr);
+  /* ---------------- Home hero video slider ---------------- */
+  const vh = $(".vhero"), vs = $("#vheroSlides");
+  if (vh && vs) {
+    const slides = window.HERO_SLIDES || [];
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!still) {
-      const vio = new IntersectionObserver((en) => en.forEach((x) => {
-        const v = x.target;
-        if (x.isIntersecting) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); }
-        else v.pause();
-      }), { threshold: 0.35 });
-      vids.forEach((v) => {
-        vio.observe(v);
-        const bar = v.parentElement.querySelector(".reel__bar i");
-        v.addEventListener("timeupdate", () => { if (v.duration) bar.style.width = (v.currentTime / v.duration) * 100 + "%"; });
-      });
-    }
-    $("#reelsPrev")?.addEventListener("click", () => rr.scrollBy({ left: -rr.clientWidth * 0.8, behavior: "smooth" }));
-    $("#reelsNext")?.addEventListener("click", () => rr.scrollBy({ left: rr.clientWidth * 0.8, behavior: "smooth" }));
+    const small = matchMedia("(max-width: 760px)").matches;
+    const src = (v) => `<source src="${esc(v)}.webm" type="video/webm" /><source src="${esc(v)}.mp4" type="video/mp4" />`;
+    vs.innerHTML = slides.map((sl, i) => `
+      <article class="vslide${i ? "" : " is-on"}" style="--c:${esc(sl.color || "var(--brand-2)")}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(sl.tab)}"${i ? ' aria-hidden="true"' : ""}>
+        <div class="vslide__bg" style="background-image:url('${esc(sl.video)}.jpg')"></div>
+        <div class="container vslide__in">
+          <div class="vslide__copy">
+            <span class="vslide__eye"><i>${icon(sl.icon || "sms")}</i>${esc(sl.eyebrow || sl.tab)}</span>
+            <${i ? "h2" : "h1"} class="vslide__h">${sl.title || ""}</${i ? "h2" : "h1"}>
+            <p class="vslide__p">${esc(sl.text || "")}</p>
+            ${(sl.points || []).length ? `<ul class="vslide__pts">${sl.points.map((x) => `<li>${icon("check")}${esc(x)}</li>`).join("")}</ul>` : ""}
+            <div class="vslide__cta"><a href="${esc(sl.link || "services.html")}" class="btn btn--lg vslide__go">Explore ${esc(sl.tab)} ${icon("arrow")}</a><a href="#test" class="btn btn--lg vslide__ghost">Free test SMS</a></div>
+            ${sl.price ? `<p class="vslide__price">${esc(sl.price)}</p>` : ""}
+          </div>
+          <div class="vslide__stage">
+            <div class="vslide__ghostcard" style="background-image:url('${esc(slides[(i + 1) % slides.length].video)}.jpg')"></div>
+            <a class="vslide__card" href="${esc(sl.link || "#")}" aria-label="Open ${esc(sl.tab)}">
+              <video muted playsinline preload="${i ? "none" : "auto"}" poster="${esc(sl.video)}.jpg">${src(sl.video)}</video>
+            </a>
+            ${(sl.chips || []).map((c, k) => `<span class="vslide__chip vslide__chip--${k}"><i>${icon("check")}</i>${esc(c)}</span>`).join("")}
+          </div>
+        </div>
+      </article>`).join("");
+    const tabs = $("#vheroTabs");
+    tabs.innerHTML = slides.map((sl, i) => `<button role="tab" class="vtab${i ? "" : " is-on"}" style="--c:${esc(sl.color || "var(--brand-2)")}" aria-selected="${!i}"><span class="vtab__bar"><i></i></span><b>${String(i + 1).padStart(2, "0")}</b><span class="vtab__t">${esc(sl.tab)}</span></button>`).join("");
+    const arts = $$(".vslide", vs), tbs = $$(".vtab", tabs), vids = arts.map((a) => $("video", a));
+    let cur = 0, paused = still, visible = true, clock = 0, last = 0, useClock = false;
+    const DUR = 10000;
+    const playCur = () => {
+      const v = vids[cur]; if (!v) return;
+      if (paused || !visible) { v.pause(); return; }
+      if (v.preload === "none") { v.preload = "auto"; v.load(); }
+      v.play().then(() => (useClock = false)).catch(() => (useClock = true));
+    };
+    const go = (n) => {
+      n = (n + slides.length) % slides.length;
+      vids[cur]?.pause();
+      arts[cur].classList.remove("is-on"); arts[cur].setAttribute("aria-hidden", "true");
+      tbs[cur].classList.remove("is-on"); tbs[cur].setAttribute("aria-selected", "false");
+      $("i", tbs[cur].firstChild).style.width = "0";
+      cur = n; clock = 0; useClock = false;
+      arts[cur].classList.add("is-on"); arts[cur].removeAttribute("aria-hidden");
+      tbs[cur].classList.add("is-on"); tbs[cur].setAttribute("aria-selected", "true");
+      tabs.scrollTo({ left: tbs[cur].offsetLeft - tabs.clientWidth / 2 + tbs[cur].clientWidth / 2, behavior: "smooth" });
+      if (vids[cur]) { try { vids[cur].currentTime = 0; } catch (e) {} }
+      playCur();
+      const nx = vids[(cur + 1) % slides.length]; if (nx && nx.preload === "none" && !small) { nx.preload = "auto"; nx.load(); }
+    };
+    vids.forEach((v, i) => v.addEventListener("ended", () => { if (i === cur && !paused) go(cur + 1); }));
+    const tick = (t) => {
+      const dt = last ? t - last : 0; last = t;
+      if (!paused && visible) {
+        const v = vids[cur];
+        let p;
+        if (!useClock && v && v.duration && !v.paused) p = v.currentTime / v.duration;
+        else { clock += dt; p = clock / DUR; if (p >= 1) go(cur + 1); }
+        $("i", tbs[cur].firstChild).style.width = Math.min(p, 1) * 100 + "%";
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    tbs.forEach((b, i) => b.addEventListener("click", () => go(i)));
+    $("#vheroPrev").addEventListener("click", () => go(cur - 1));
+    $("#vheroNext").addEventListener("click", () => go(cur + 1));
+    const pb = $("#vheroPlay");
+    const setPaused = (x) => { paused = x; vh.classList.toggle("is-paused", x); pb.setAttribute("aria-label", x ? "Play slideshow" : "Pause slideshow"); playCur(); };
+    pb.addEventListener("click", () => setPaused(!paused));
+    if (still) setPaused(true);
+    $$(".vslide__ghostcard", vs).forEach((g) => g.addEventListener("click", () => go(cur + 1)));
+    vh.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
+    // swipe
+    let sx = null, sy = 0;
+    vh.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    vh.addEventListener("touchend", (e) => {
+      if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    // tilt + parallax (desktop pointer)
+    if (!still && matchMedia("(hover: hover)").matches) vh.addEventListener("pointermove", (e) => {
+      const r = vh.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      vh.style.setProperty("--px", x.toFixed(3)); vh.style.setProperty("--py", y.toFixed(3));
+    });
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting; playCur(); }, { threshold: 0.25 }).observe(vh);
+    document.addEventListener("visibilitychange", () => { visible = !document.hidden; playCur(); });
+    playCur();
   }
 
   /* ---------------- Reviews ---------------- */

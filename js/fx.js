@@ -221,7 +221,7 @@
 
   /* ---------- 8. Tap ripple on buttons/tiles (all devices) ---------- */
   document.addEventListener("pointerdown", (e) => {
-    const t = e.target.closest(".btn, .chip, .stab, .svc, .app-ic, .tabbar a, .seg__b"); if (!t) return;
+    const t = e.target.closest(".btn, .chip, .stab, .app-ic, .tabbar a, .seg__b"); if (!t) return;
     const r = t.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2;
     const rp = document.createElement("span"); rp.className = "fx-ripple";
     rp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;

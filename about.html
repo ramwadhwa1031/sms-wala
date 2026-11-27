@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>About Us | SMS Wala</title>
+  <meta name="description" content="About SMS Wala: bulk SMS platform with direct operator connectivity, 99% uptime, HTTP/XML/SMPP APIs and 24/7 support." />
+  <meta name="theme-color" content="#A51E22" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta property="og:title" content="About Us | SMS Wala" />
+  <meta property="og:description" content="About SMS Wala: bulk SMS platform with direct operator connectivity, 99% uptime, HTTP/XML/SMPP APIs and 24/7 support." />
+  <meta property="og:image" content="assets/logo.png" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/content.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/simulators.js" defer></script>
+</head>
+<body data-page="about">
+<main>
+<section class="phero phero--simple"><div class="hero__dots"></div><div class="container phero__in"><div>
+  <div class="crumbs"><a href="index.html">Home</a> / About Us</div><h1>Fast, reliable messaging for <span class='grad'>every business</span></h1><p>SMS WALA helps businesses reach customers instantly with bulk SMS, WhatsApp, RCS and voice. An easy platform for promotions, updates, alerts and everything in between.</p></div></div></section>
+<section class="section"><div class="container split">
+ <div class="reveal"><div class="head reveal head--left"><span class="eyebrow">Who we are</span><h2>A messaging platform built on direct operator connections</h2></div>
+  <p style="color:var(--muted)">Our platform offers fully customisable bulk SMS with direct connectivity to major telecom operators. Trigger messages automatically from your own application or software, track delivery of every single message, and connect any system through our APIs.</p>
+  <ul class="ticks-list"><li><span data-icon="check"></span> Direct connectivity with multiple operators and fast servers</li><li><span data-icon="check"></span> 99% uptime warranty</li><li><span data-icon="check"></span> Integrate with HTTP API, XML API and SMPP</li><li><span data-icon="check"></span> Delivery report for every message</li><li><span data-icon="check"></span> Promotional, transactional and OTP messaging</li></ul>
+  <a href="contact.html" class="btn btn--primary btn--lg">Get a call back</a></div>
+ <div class="code reveal" aria-hidden="true"><div class="code__bar"><i></i><i></i><i></i><span>SMS API</span></div>
+<pre><span class="c-k">POST</span> https://sms.smswala.in/api/send
+<span class="c-m">{
+  "sender":  "SMSWLA",
+  "mobile":  "98XXXXXX10",
+  "message": "Your OTP is 482913",
+  "route":   "transactional"
+}</span>
+<span class="c-ok" data-type>✓ 200 OK  {"status":"DELIVERED","time":"1.2s"}</span></pre></div>
+</div></section>
+<section class="section section--soft"><div class="container">
+ <div class="head reveal"><span class="eyebrow">Why choose us</span><h2>Quality, results and support that stays</h2></div>
+ <div class="feats"><div class="feat reveal"><i class="feat__ic"><span data-icon="bolt"></span></i><h3>High-quality service</h3><p>Premium routes and fast servers mean your messages land in seconds, not minutes.</p></div><div class="feat reveal"><i class="feat__ic"><span data-icon="chart"></span></i><h3>Results-driven team</h3><p>We care about your outcomes: open rates, leads and sales, not just messages sent.</p></div><div class="feat reveal"><i class="feat__ic"><span data-icon="headset"></span></i><h3>Continued support</h3><p>From DLT setup to your hundredth campaign, real people are on call for you.</p></div></div>
+</div></section>
+<section class="section"><div class="container">
+ <div class="head reveal"><span class="eyebrow">Operator network</span><h2>Direct connectivity with India's top networks</h2></div>
+ <div class="ops reveal"><span>Airtel</span><span>Jio</span><span>Vi</span><span>BSNL</span></div>
+</div></section>
+<section class="section section--soft" style="padding-bottom:150px"><div class="container">
+ <div class="head reveal"><span class="eyebrow">Transactional vs promotional</span><h2>Which SMS do you need?</h2></div>
+ <div class="svc-grid" style="grid-template-columns:1fr 1fr">
+  <a class="svc reveal" href="transactional-sms.html" style="--c:#A51E22">
+      <span class="svc__ic"><span data-icon="otp"></span></span><div><h3>Transactional SMS</h3><p>For alerts, OTPs, PINs and passwords. B2B and B2C, sent from a 6-letter sender ID to both DND and non-DND numbers, as per TRAI rules.</p></div>
+      <div class="tags"><i>24/7 delivery</i><i>DND allowed</i><i>Sender ID</i></div><span class="svc__go">Try the demo <span data-icon="arrow"></span></span></a>
+  <a class="svc reveal" href="promotional-sms.html" style="--c:#E03A2F">
+      <span class="svc__ic"><span data-icon="megaphone"></span></span><div><h3>Promotional SMS</h3><p>For offers, sales and announcements. Sent to non-DND numbers between 9 AM and 9 PM, with free DND scrubbing so you only pay for real deliveries.</p></div>
+      <div class="tags"><i>Lowest cost</i><i>Free DND scrub</i><i>Lifetime validity</i></div><span class="svc__go">Try the demo <span data-icon="arrow"></span></span></a>
+ </div>
+</div></section>
+</main>
+</body>
+</html>

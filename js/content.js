@@ -1,0 +1,97 @@
+/* ==========================================================================
+   SMS WALA — EDIT YOUR CONTENT HERE
+   Contact details, test-SMS API, client panels, announcements, pricing, reviews.
+   ========================================================================== */
+
+window.SITE = {
+  phoneSales: "+91 97515 97514",
+  phoneSupport: "+91 88013 88012",
+  whatsapp: "919751597514",            // country code + number, no spaces or +
+  email: "office@smswala.in",
+  address: "SCO 1959, City Rajpura, District Patiala, Punjab 140401",
+  mapEmbed: "https://maps.google.com/maps?q=Rajpura%2C%20District%20Patiala%20(Punjab)%20140401&t=m&z=12&output=embed&iwloc=near",
+  facebook: "#",
+  instagram: "#",
+};
+
+/* --------------------------------------------------------------------------
+   "TEST OUR SERVICE" — sends a real test SMS
+   Uses the same API as your current WordPress site (the SMS API key stays
+   safely on your WordPress server, never in this public code).
+   IMPORTANT: this keeps working only while WordPress is reachable at this
+   address. If you point smswala.in to GitHub Pages, move WordPress to a
+   subdomain (e.g. wp.smswala.in) and update the url below.
+   Set url to "" to send test requests to WhatsApp instead.
+   -------------------------------------------------------------------------- */
+window.TEST_SMS = {
+  url: "https://smswala.in/wp-admin/admin-ajax.php",
+  method: "POST",
+  body: { action: "send_sms", phone_number: "{mobile}", send_sms: "true" },
+  cooldownMinutes: 10,    // one test per visitor in this time
+};
+
+/* --------------------------------------------------------------------------
+   CLIENT AREA — your login panels
+   icon: sms, whatsapp, rcs, voice, ivr, tollfree, missedcall, mail, wallet
+   -------------------------------------------------------------------------- */
+window.PANELS = [
+  { name: "Bulk SMS",        url: "http://sms.smswala.in",          icon: "sms",        color: "#A51E22" },
+  { name: "Bulk WhatsApp",   url: "http://wa.smswala.in",           icon: "whatsapp",   color: "#16A34A" },
+  { name: "WhatsApp API",    url: "https://wapi.smswala.in/login",  icon: "whatsapp",   color: "#0F766E" },
+  { name: "RCS Messaging",   url: "https://rcs.smswala.in/Login",   icon: "rcs",        color: "#7C3AED" },
+  { name: "Bulk Voice Call", url: "http://vcall.smswala.in",        icon: "voice",      color: "#F59E0B" },
+  { name: "IVR Service",     url: "http://ivr.smswala.in",          icon: "ivr",        color: "#DB2777" },
+  { name: "Toll-Free",       url: "http://tollfree.smswala.in",     icon: "tollfree",   color: "#2563EB" },
+  { name: "Missed Call",     url: "http://misscall.smswala.in",     icon: "missedcall", color: "#E03A2F" },
+  { name: "Bulk Email",      url: "http://email.smswala.in",        icon: "mail",       color: "#0891B2" },
+  { name: "Payment",         url: "contact.html#pay",               icon: "wallet",     color: "#334155" },
+];
+
+/* --------------------------------------------------------------------------
+   ANNOUNCEMENTS (Home page slider)
+   - Image + text: image, title, text, optional tag and button.
+   - Image only:   just image (and optional link).
+   Images go in assets/announcements/ (1600 x 900 works best).
+   Remove all items to hide the section.
+   -------------------------------------------------------------------------- */
+window.ANNOUNCEMENTS = [
+  {
+    image: "assets/announcements/festive-offer.svg",
+    tag: "Limited offer",
+    title: "Festive Bonus: 20% extra SMS credits",
+    text: "Recharge any promotional or transactional pack this month and get 20% extra credits, free.",
+    button: { label: "See pricing", link: "pricing.html" },
+  },
+  {
+    image: "assets/announcements/rcs-launch.svg",
+    tag: "New",
+    title: "RCS Messaging is live",
+    text: "Send rich, branded messages with images, carousels and buttons straight to the SMS inbox.",
+    button: { label: "Try the RCS demo", link: "rcs-messaging.html" },
+  },
+  {
+    image: "assets/announcements/dlt-banner.svg",   // image-only example
+    link: "dlt-priority-support.html",
+  },
+];
+
+/* --------------------------------------------------------------------------
+   PRICING (from your current pricing page). Rates in paise, GST extra.
+   -------------------------------------------------------------------------- */
+window.PRICING = {
+  gst: 18,
+  plans: {
+    "Promotional SMS":      [ { qty: 10000, paise: 10 }, { qty: 25000, paise: 10 }, { qty: 50000, paise: 9 }, { qty: 100000, paise: 8 } ],
+    "Transactional SMS":    [ { qty: 10000, paise: 12 }, { qty: 25000, paise: 12 }, { qty: 50000, paise: 11 }, { qty: 100000, paise: 10 } ],
+    "WhatsApp Promotional": [ { qty: 10000, paise: 10 }, { qty: 25000, paise: 10 }, { qty: 50000, paise: 9 }, { qty: 100000, paise: 8 } ],
+  },
+};
+
+window.TESTIMONIALS = [
+  { name: "Mr. Ramesh", role: "Retail business owner",
+    text: "Our engagement and sales went up after we started targeted promotions with SMS Wala. Simple, fast and reliable." },
+  { name: "Mr. Sumit", role: "Education institute",
+    text: "Quick response from the team every time and a great return on what we spend. Highly recommended." },
+  { name: "Mrs. Kavita", role: "Healthcare",
+    text: "Messages go out fast and the panel is very easy to use. Reliable service we can count on." },
+];

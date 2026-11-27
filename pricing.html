@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pricing | Bulk SMS from 8 paise | SMS Wala</title>
+  <meta name="description" content="Bulk SMS pricing: promotional from 8 paise, transactional from 10 paise, WhatsApp from 8 paise. Calculate your price instantly." />
+  <meta name="theme-color" content="#A51E22" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta property="og:title" content="Pricing | Bulk SMS from 8 paise | SMS Wala" />
+  <meta property="og:description" content="Bulk SMS pricing: promotional from 8 paise, transactional from 10 paise, WhatsApp from 8 paise. Calculate your price instantly." />
+  <meta property="og:image" content="assets/logo.png" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/content.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/simulators.js" defer></script>
+</head>
+<body data-page="pricing">
+<main>
+<section class="phero phero--simple"><div class="hero__dots"></div><div class="container phero__in"><div>
+  <div class="crumbs"><a href="index.html">Home</a> / Pricing</div><h1>Simple pricing. <span class='grad'>No hidden fees.</span></h1><p>Pick a service, slide to your volume and see your price instantly. Free setup, lifetime validity, GST extra.</p></div></div></section>
+<section class="section section--soft" id="pricing" style="padding-top:40px;padding-bottom:150px"><div class="container">
+ <div class="center"><div class="seg" id="ptabs"></div></div>
+ <div class="calc reveal">
+  <div class="calc__l"><h3>How many messages do you need?</h3><div class="calc__q"><span id="pq">10,000</span> <small>messages</small></div>
+   <input type="range" id="pqty" min="10000" max="100000" step="5000" value="25000" aria-label="Number of messages" />
+   <div class="calc__marks"><span>10,000</span><span>Bigger packs, lower rate</span><span>1 Lakh</span></div>
+   <p style="color:var(--muted);margin:18px 0 0;font-size:.9rem">Need more than 1 lakh, or RCS, voice or IVR? <a class="js-wa" style="color:var(--brand);font-weight:700">Get a custom quote</a></p></div>
+  <div class="calc__r"><div class="calc__row"><span>Rate</span><b id="pr"></b></div><div class="calc__row"><span>Price</span><b id="pb"></b></div><div class="calc__row"><span>GST (18%)</span><b id="pg"></b></div>
+   <div class="calc__total"><span>Total</span><b id="pt"></b></div><a class="btn btn--white btn--lg btn--block" id="pbuy" target="_blank" rel="noopener">Buy on WhatsApp</a></div>
+ </div>
+ <div class="plans" id="pcards"></div>
+</div></section>
+</main>
+</body>
+</html>

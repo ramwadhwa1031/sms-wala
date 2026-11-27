@@ -1,0 +1,74 @@
+# SMS Wala website
+
+A premium, multipage static website for SMS Wala. Plain HTML, CSS and JavaScript: nothing to install or build, ready for GitHub Pages. On phones it behaves like an app (bottom tab bar, app-style tiles, slide-up menu).
+
+## Pages
+
+| File | Page |
+|---|---|
+| `index.html` | Home: hero, free test SMS, live simulator studio, services, announcements, reviews |
+| `about.html` | About us |
+| `services.html` | All 12 services |
+| `transactional-sms.html` | Transactional SMS + live SMS simulator (OTP) |
+| `promotional-sms.html` | Promotional SMS + live SMS simulator (offer) |
+| `rcs-messaging.html` | RCS + live RCS simulator |
+| `whatsapp.html` | WhatsApp + live WhatsApp simulator with chatbot replies |
+| `voice-call.html` | Voice call, IVR, toll-free, missed call + live voice call simulator (speaks the message) |
+| `dlt-priority-support.html` | DLT support |
+| `pricing.html` | Pricing calculator and plans |
+| `client-area.html` | Login launcher for all panels |
+| `contact.html` | Contact, map, quote form, payment options |
+
+The top menu, footer and mobile tab bar are shared and live in `js/app.js`, so you change them in one place.
+
+## Everyday edits: `js/content.js`
+
+- **Contact details / WhatsApp number**: `SITE`
+- **Announcements** (Home page slider): `ANNOUNCEMENTS`
+  - Image + text: `image`, `title`, `text`, optional `tag` and `button`
+  - Image only: just `image` (and `link` if it should be clickable)
+  - Put images in `assets/announcements/` (1600 x 900 works best)
+- **Client Area panel links**: `PANELS`
+- **Prices**: `PRICING` (rates in paise; GST added automatically)
+- **Reviews**: `TESTIMONIALS`
+
+Brand colours are at the top of `css/style.css` (`--brand`, `--brand-2`). Logo: `assets/logo.png`.
+
+## "Send Test SMS"
+
+It uses the same endpoint as your current WordPress site:
+`https://smswala.in/wp-admin/admin-ajax.php` (action `send_sms`). Your SMS API key stays on the WordPress server, not in this public code.
+
+**Important:** if you point `smswala.in` at GitHub Pages, WordPress at that address goes away and the test button stops working. Keep WordPress running on a subdomain (for example `wp.smswala.in`) and change `TEST_SMS.url` in `js/content.js` to `https://wp.smswala.in/wp-admin/admin-ajax.php`. Set `url: ""` to make the button ask for a test on WhatsApp instead.
+
+## Deploy on GitHub Pages
+
+Upload only the website files. **Do not upload** `view-source_https___smswala.in.html` or `backup.zip`.
+
+1. Create a new repository on GitHub, e.g. `smswala-website`.
+2. Click **Add file → Upload files**, drag in everything listed above plus the `assets`, `css`, `js` folders, `manifest.webmanifest`, `404.html` and the empty `.nojekyll` file, then **Commit changes**.
+   Or with git:
+   ```bash
+   git init
+   git add index.html *.html css js assets manifest.webmanifest .nojekyll README.md
+   git commit -m "SMS Wala website"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/smswala-website.git
+   git push -u origin main
+   ```
+3. Go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, **Save**.
+4. In about a minute the site is live at `https://<your-username>.github.io/smswala-website/`.
+
+### Use smswala.in
+
+1. **Settings → Pages → Custom domain**: enter `smswala.in` and save.
+2. At your domain provider add:
+   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` for `www` → `<your-username>.github.io`
+3. When DNS updates, tick **Enforce HTTPS**.
+
+Before switching, move WordPress to a subdomain (see "Send Test SMS" above) and keep your privacy policy and terms pages available.
+
+## Preview locally
+
+Double-click `index.html`, or run `python -m http.server` in this folder and open http://localhost:8000.

@@ -16,7 +16,8 @@
     const dpr = Math.min(devicePixelRatio || 1, 2);
     let W = 0, H = 0, nodes = [], packets = [], rings = [], running = false, raf = 0, last = 0, spawnT = 0;
     const mouse = { x: -999, y: -999 };
-    const RED = "165,30,34", HOT = "224,58,47";
+    const cs = getComputedStyle(document.documentElement);
+    const RED = cs.getPropertyValue("--brand-rgb").trim() || "165,30,34", HOT = cs.getPropertyValue("--brand2-rgb").trim() || "224,58,47";
     const dense = host.classList.contains("hero");
 
     function resize() {

@@ -4,6 +4,12 @@
    ========================================================================== */
 
 window.SITE = {
+  /* WEBSITE COLOUR THEME — choose one:
+     "whatsapp"  green & white (like WhatsApp)
+     "gradient"  colourful purple → pink → orange
+     "red"       original SMS Wala logo red                                   */
+  theme: "whatsapp",
+
   phoneSales: "+91 97515 97514",
   phoneSupport: "+91 88013 88012",
   whatsapp: "919751597514",            // country code + number, no spaces or +
@@ -35,14 +41,14 @@ window.TEST_SMS = {
    icon: sms, whatsapp, rcs, voice, ivr, tollfree, missedcall, mail, wallet
    -------------------------------------------------------------------------- */
 window.PANELS = [
-  { name: "Bulk SMS",        url: "http://sms.smswala.in",          icon: "sms",        color: "#A51E22" },
+  { name: "Bulk SMS",        url: "http://sms.smswala.in",          icon: "sms",        color: "var(--brand)" },
   { name: "Bulk WhatsApp",   url: "http://wa.smswala.in",           icon: "whatsapp",   color: "#16A34A" },
   { name: "WhatsApp API",    url: "https://wapi.smswala.in/login",  icon: "whatsapp",   color: "#0F766E" },
   { name: "RCS Messaging",   url: "https://rcs.smswala.in/Login",   icon: "rcs",        color: "#7C3AED" },
   { name: "Bulk Voice Call", url: "http://vcall.smswala.in",        icon: "voice",      color: "#F59E0B" },
   { name: "IVR Service",     url: "http://ivr.smswala.in",          icon: "ivr",        color: "#DB2777" },
   { name: "Toll-Free",       url: "http://tollfree.smswala.in",     icon: "tollfree",   color: "#2563EB" },
-  { name: "Missed Call",     url: "http://misscall.smswala.in",     icon: "missedcall", color: "#E03A2F" },
+  { name: "Missed Call",     url: "http://misscall.smswala.in",     icon: "missedcall", color: "var(--brand-2)" },
   { name: "Bulk Email",      url: "http://email.smswala.in",        icon: "mail",       color: "#0891B2" },
   { name: "Payment",         url: "contact.html#pay",               icon: "wallet",     color: "#334155" },
 ];
@@ -95,3 +101,10 @@ window.TESTIMONIALS = [
   { name: "Mrs. Kavita", role: "Healthcare",
     text: "Messages go out fast and the panel is very easy to use. Reliable service we can count on." },
 ];
+
+/* Apply the chosen theme straight away (before the page paints) */
+document.documentElement.dataset.theme = window.SITE.theme || "whatsapp";
+(function () {
+  const c = { whatsapp: "#0F8A6C", gradient: "#6D28D9", red: "#A51E22" }[window.SITE.theme] || "#0F8A6C";
+  const m = document.createElement("meta"); m.name = "theme-color"; m.content = c; document.head.appendChild(m);
+})();

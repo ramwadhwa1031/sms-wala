@@ -32,7 +32,9 @@ The top menu, footer and mobile tab bar are shared and live in `js/app.js`, so y
 - **Prices**: `PRICING` (rates in paise; GST added automatically)
 - **Reviews**: `TESTIMONIALS`
 
-Brand colours are at the top of `css/style.css` (`--brand`, `--brand-2`). Logo: `assets/logo.png`.
+**Colour theme**: set `theme` at the top of `SITE` in `js/content.js`:
+`"whatsapp"` (green & white, default), `"gradient"` (colourful purple → pink → orange) or `"red"` (original logo red).
+The exact colours of each theme are in the THEMES block near the top of `css/style.css`. Logo: `assets/logo.png`.
 
 ## "Send Test SMS"
 

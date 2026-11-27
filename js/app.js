@@ -43,8 +43,8 @@
 
   /* ---------------- Layout ---------------- */
   const services = [
-    ["transactional-sms.html", "Transactional SMS", "OTPs & alerts, 24/7", "otp", "#A51E22"],
-    ["promotional-sms.html", "Promotional SMS", "Offers to lakhs at once", "megaphone", "#E03A2F"],
+    ["transactional-sms.html", "Transactional SMS", "OTPs & alerts, 24/7", "otp", "var(--brand)"],
+    ["promotional-sms.html", "Promotional SMS", "Offers to lakhs at once", "megaphone", "var(--brand-2)"],
     ["rcs-messaging.html", "RCS Messaging", "Rich, branded messages", "rcs", "#7C3AED"],
     ["whatsapp.html", "WhatsApp Business", "Bulk WA & official API", "whatsapp", "#16A34A"],
     ["voice-call.html", "Voice Call & IVR", "Voice, IVR, toll-free", "voice", "#F59E0B"],

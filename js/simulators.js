@@ -20,7 +20,7 @@
     welcome: { label: "Welcome", route: "T", text: () => `Welcome to SMS Wala family, Priya! Your account is ready. Need help? Call us anytime on 8801388012.` },
   };
   const sms = {
-    name: "SMS", icon: "sms", color: "#A51E22",
+    name: "SMS", icon: "sms", color: "var(--brand)",
     controls: (p) => `
       <div class="ctl"><label>Choose a message type</label>
         <div class="chips">${Object.entries(SMS_PRESETS).map(([k, v]) => `<button type="button" class="chip ${k === p ? "is-active" : ""}" data-preset="${k}">${v.label}</button>`).join("")}</div></div>
@@ -125,10 +125,10 @@
   /* =============================== RCS =============================== */
   const RCS_PRESETS = {
     carousel: { label: "Product carousel", intro: "Hi! 👋 Our new collection just dropped. Swipe to explore:",
-      cards: [["👟", "Run Pro Sneakers", "₹2,499 · 40% off today", "#E03A2F"], ["⌚", "Smart Watch X", "₹3,999 · Free delivery", "#7C3AED"], ["🎧", "Air Buds 2", "₹1,799 · Best seller", "#0EA5E9"]],
+      cards: [["👟", "Run Pro Sneakers", "₹2,499 · 40% off today", "var(--brand-2)"], ["⌚", "Smart Watch X", "₹3,999 · Free delivery", "#7C3AED"], ["🎧", "Air Buds 2", "₹1,799 · Best seller", "#0EA5E9"]],
       chips: ["Shop now", "Call store", "Store location"] },
     event: { label: "Event invite", intro: "You're invited! 🎟️",
-      cards: [["🎤", "Business Growth Summit", "Sat, 14 Dec · Rajpura · Free entry", "#A51E22"]],
+      cards: [["🎤", "Business Growth Summit", "Sat, 14 Dec · Rajpura · Free entry", "var(--brand)"]],
       chips: ["Register", "Add to calendar", "Get directions"] },
     loan: { label: "Rich card", intro: "Good news, Amit! 🎉",
       cards: [["🏦", "Pre-approved loan of ₹5,00,000", "Instant approval · Low interest from 10.5%", "#16A34A"]],
@@ -153,6 +153,8 @@
       <div class="rcs-input"><span>RCS message</span></div></div>`,
     init(root, p) {
       const f = (k) => $(`[data-f="${k}"]`, root); let cur = RCS_PRESETS[p] || RCS_PRESETS.carousel;
+      const rgb = getComputedStyle(document.documentElement).getPropertyValue("--brand-rgb").split(",").map((x) => (+x).toString(16).padStart(2, "0"));
+      if (rgb.length === 3) f("color").value = "#" + rgb.join("");
       const upd = () => { const b = f("brand").value || "Brand"; f("bname").textContent = b; f("av").textContent = b[0]; root.style.setProperty("--rc", f("color").value); };
       $$(".chip", root).forEach((c) => c.addEventListener("click", () => { $$(".chip", root).forEach((x) => x.classList.toggle("is-active", x === c)); cur = RCS_PRESETS[c.dataset.preset]; }));
       f("brand").addEventListener("input", upd); f("color").addEventListener("input", upd); upd();

@@ -190,7 +190,7 @@
     const small = matchMedia("(max-width: 760px)").matches;
     const src = (v) => `<source src="${esc(v)}.webm" type="video/webm" /><source src="${esc(v)}.mp4" type="video/mp4" />`;
     vs.innerHTML = slides.map((sl, i) => `
-      <article class="vslide${i ? "" : " is-on"}" style="--c:${esc(sl.color || "var(--brand-2)")}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(sl.tab)}"${i ? ' aria-hidden="true"' : ""}>
+      <article class="vslide${i ? "" : " is-on"}${sl.color ? "" : " vslide--theme"}" style="--c:${esc(sl.color || "var(--brand-2)")}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(sl.tab)}"${i ? ' aria-hidden="true"' : ""}>
         <div class="vslide__bg" style="background-image:url('${esc(sl.video)}.jpg')"></div>
         <div class="container vslide__in">
           <div class="vslide__copy">

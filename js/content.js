@@ -98,7 +98,7 @@ window.ANNOUNCEMENTS = [
    -------------------------------------------------------------------------- */
 window.HERO_SLIDES = [
   {
-    tab: "Bulk SMS", icon: "sms", color: "#25D366",
+    tab: "Bulk SMS", icon: "sms", color: "",
     video: "assets/videos/sms",
     eyebrow: "Transactional & promotional SMS",
     title: "Reach every phone in India in <em>seconds</em>",

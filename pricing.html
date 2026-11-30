@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Pricing | Bulk SMS from 8 paise | SMS Wala</title>
-  <meta name="description" content="Bulk SMS pricing: promotional from 8 paise, transactional from 10 paise, WhatsApp from 8 paise. Calculate your price instantly." />
+  <title>Pricing | SMS, WhatsApp, Voice & RCS Pricing | SMS Wala</title>
+  <meta name="description" content="SMS OTP, SMS Marketing, Transactional, WhatsApp, Voice Call, RCS pricing. 1 Lakh packs with GST. Calculate your price instantly." />
   <meta name="theme-color" content="var(--brand)" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta property="og:title" content="Pricing | Bulk SMS from 8 paise | SMS Wala" />
-  <meta property="og:description" content="Bulk SMS pricing: promotional from 8 paise, transactional from 10 paise, WhatsApp from 8 paise. Calculate your price instantly." />
+  <meta property="og:title" content="Pricing | SMS, WhatsApp, Voice & RCS Pricing | SMS Wala" />
+  <meta property="og:description" content="SMS OTP, SMS Marketing, Transactional, WhatsApp, Voice Call, RCS pricing. 1 Lakh packs with GST. Calculate your price instantly." />
   <meta property="og:image" content="assets/logo.png" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -28,12 +28,25 @@
 <section class="section section--soft" id="pricing" style="padding-top:40px;padding-bottom:150px"><div class="container">
  <div class="center"><div class="seg" id="ptabs"></div></div>
  <div class="calc reveal">
-  <div class="calc__l"><h3>How many messages do you need?</h3><div class="calc__q"><span id="pq">10,000</span> <small>messages</small></div>
-   <input type="range" id="pqty" min="10000" max="100000" step="5000" value="25000" aria-label="Number of messages" />
-   <div class="calc__marks"><span>10,000</span><span>Bigger packs, lower rate</span><span>1 Lakh</span></div>
-   <p style="color:var(--muted);margin:18px 0 0;font-size:.9rem">Need more than 1 lakh, or RCS, voice or IVR? <a class="js-wa" style="color:var(--brand);font-weight:700">Get a custom quote</a></p></div>
-  <div class="calc__r"><div class="calc__row"><span>Rate</span><b id="pr"></b></div><div class="calc__row"><span>Price</span><b id="pb"></b></div><div class="calc__row"><span>GST (18%)</span><b id="pg"></b></div>
-   <div class="calc__total"><span>Total</span><b id="pt"></b></div><a class="btn btn--white btn--lg btn--block" id="pbuy" target="_blank" rel="noopener">Buy on WhatsApp</a></div>
+  <div class="calc__l">
+   <h3>How many <span id="pkind">messages</span> do you need?</h3>
+   <div class="calc__qrow">
+    <div class="calc__q"><span id="pq">1,00,000</span> <small id="punit">messages</small></div>
+    <label class="calc__inp"><span>Enter qty</span><input type="number" id="pnum" min="1" max="10000000" step="100" value="100000" aria-label="Exact number of messages" /></label>
+   </div>
+   <input type="range" id="pqty" min="1000" max="500000" step="1000" value="100000" aria-label="Number of messages" />
+   <div class="calc__marks"><span>1,000</span><span>2,50,000</span><span>5,00,000</span></div>
+   <div class="chips calc__presets" id="ppresets"></div>
+   <p style="color:var(--muted);margin:18px 0 0;font-size:.9rem">Need custom enterprise volume above 10 Lakh? <a class="js-wa" style="color:var(--brand);font-weight:700">Get a custom quote</a></p>
+  </div>
+  <div class="calc__r">
+   <div class="calc__row"><span>Rate</span><b id="pr"></b></div>
+   <div class="calc__row"><span>Quantity</span><b id="pqr"></b></div>
+   <div class="calc__row"><span>Price</span><b id="pb"></b></div>
+   <div class="calc__row"><span>GST (18%)</span><b id="pg"></b></div>
+   <div class="calc__total"><span>Total</span><b id="pt"></b></div>
+   <a class="btn btn--white btn--lg btn--block" id="pbuy" target="_blank" rel="noopener">Buy on WhatsApp</a>
+  </div>
  </div>
  <div class="plans" id="pcards"></div>
 </div></section>

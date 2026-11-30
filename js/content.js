@@ -8,13 +8,13 @@ window.SITE = {
      "whatsapp"  green & white (like WhatsApp)
      "gradient"  colourful purple → pink → orange
      "red"       original SMS Wala logo red                                   */
-  theme: "whatsapp",
+  theme: "red",
 
   phoneSales: "+91 97515 97514",
   phoneSupport: "+91 88013 88012",
   whatsapp: "919751597514",            // country code + number, no spaces or +
   email: "office@smswala.in",
-  address: "SCO 1959, City Rajpura, District Patiala, Punjab 140401",
+  address: "Punjab",
   mapEmbed: "https://maps.google.com/maps?q=Rajpura%2C%20District%20Patiala%20(Punjab)%20140401&t=m&z=12&output=embed&iwloc=near",
   facebook: "#",
   instagram: "#",
@@ -41,16 +41,17 @@ window.TEST_SMS = {
    icon: sms, whatsapp, rcs, voice, ivr, tollfree, missedcall, mail, wallet
    -------------------------------------------------------------------------- */
 window.PANELS = [
-  { name: "Bulk SMS",        url: "http://sms.smswala.in",          icon: "sms",        color: "var(--brand)" },
-  { name: "Bulk WhatsApp",   url: "http://wa.smswala.in",           icon: "whatsapp",   color: "#16A34A" },
-  { name: "WhatsApp API",    url: "https://wapi.smswala.in/login",  icon: "whatsapp",   color: "#0F766E" },
-  { name: "RCS Messaging",   url: "https://rcs.smswala.in/Login",   icon: "rcs",        color: "#7C3AED" },
-  { name: "Bulk Voice Call", url: "http://vcall.smswala.in",        icon: "voice",      color: "#F59E0B" },
-  { name: "IVR Service",     url: "http://ivr.smswala.in",          icon: "ivr",        color: "#DB2777" },
-  { name: "Toll-Free",       url: "http://tollfree.smswala.in",     icon: "tollfree",   color: "#2563EB" },
-  { name: "Missed Call",     url: "http://misscall.smswala.in",     icon: "missedcall", color: "var(--brand-2)" },
-  { name: "Bulk Email",      url: "http://email.smswala.in",        icon: "mail",       color: "#0891B2" },
-  { name: "Payment",         url: "contact.html#pay",               icon: "wallet",     color: "#334155" },
+  { name: "Bulk SMS", url: "http://sms.smswala.in", icon: "sms", color: "var(--brand)" },
+  { name: "Bulk WhatsApp", url: "http://sms.smswala.in", icon: "whatsapp", color: "#16A34A" },
+  { name: "Meta WhatsApp", url: "http://sms.smswala.in", icon: "whatsapp", color: "#0F766E" },
+  { name: "RCS Messages", url: "http://sms.smswala.in", icon: "rcs", color: "#7C3AED" },
+  { name: "Business WhatsApp", url: "https://app.wabasms.in", icon: "whatsapp", color: "#128C7E" },
+  { name: "Voice Call (OBD)", url: "http://vcall.smswala.in", icon: "voice", color: "#F59E0B" },
+  { name: "Bulk Email", url: "http://email.smswala.in", icon: "mail", color: "#0891B2" },
+  { name: "Miss Call Services", url: "http://misscall.smswala.in", icon: "missedcall", color: "var(--brand-2)" },
+  { name: "IVR Service", url: "http://ivr.smswala.in", icon: "ivr", color: "#DB2777" },
+  { name: "Toll-Free Services", url: "http://tollfree.smswala.in", icon: "tollfree", color: "#2563EB" },
+  { name: "Payment", url: "contact.html#pay", icon: "wallet", color: "#334155" },
 ];
 
 /* --------------------------------------------------------------------------
@@ -110,11 +111,11 @@ window.HERO_SLIDES = [
   {
     tab: "WhatsApp", icon: "whatsapp", color: "#25D366",
     video: "assets/videos/whatsapp",
-    eyebrow: "WhatsApp Business API",
-    title: "Sell where your customers <em>chat</em>",
-    text: "Bulk WhatsApp campaigns and the official Business API with images, buttons and instant auto-replies.",
-    points: ["Official API", "Buttons & media", "Chatbots"],
-    price: "From 8 paise / message",
+    eyebrow: "Meta WhatsApp Business Marketing",
+    title: "Market where your customers <em>chat</em>",
+    text: "Official Meta WhatsApp Business API with templates, catalogs, click-to-WhatsApp ads, automated flows and verified green tick.",
+    points: ["Meta Cloud API", "Catalogs & Flows", "Click-to-WA Ads"],
+    price: "From 6 paise / message",
     link: "whatsapp.html",
     chips: ["Auto-reply in 1 sec", "Coupon claimed"],
   },
@@ -159,19 +160,30 @@ window.HERO_SLIDES = [
 window.PRICING = {
   gst: 18,
   plans: {
-    "Promotional SMS":      [ { qty: 10000, paise: 10 }, { qty: 25000, paise: 10 }, { qty: 50000, paise: 9 }, { qty: 100000, paise: 8 } ],
-    "Transactional SMS":    [ { qty: 10000, paise: 12 }, { qty: 25000, paise: 12 }, { qty: 50000, paise: 11 }, { qty: 100000, paise: 10 } ],
-    "WhatsApp Promotional": [ { qty: 10000, paise: 10 }, { qty: 25000, paise: 10 }, { qty: 50000, paise: 9 }, { qty: 100000, paise: 8 } ],
+    "SMS OTP": [{ qty: 100000, price: 12000 }],
+    "SMS Marketing": [{ qty: 100000, price: 8000 }],
+    "SMS Transactional": [{ qty: 100000, price: 10000 }],
+    "Virtual WhatsApp Marketing": [{ qty: 100000, price: 6000 }],
+    "Meta WhatsApp Utility": [{ qty: 1, paise: 25, perMsg: true }],
+    "Meta WhatsApp Marketing": [{ qty: 1, paise: 100, perMsg: true }],
+    "Voice (OBD)": [{ qty: 100000, price: 17000 }],
+    "RCS Messaging": [{ qty: 100000, price: 25000 }],
   },
 };
 
 window.TESTIMONIALS = [
-  { name: "Mr. Ramesh", role: "Retail business owner",
-    text: "Our engagement and sales went up after we started targeted promotions with SMS Wala. Simple, fast and reliable." },
-  { name: "Mr. Sumit", role: "Education institute",
-    text: "Quick response from the team every time and a great return on what we spend. Highly recommended." },
-  { name: "Mrs. Kavita", role: "Healthcare",
-    text: "Messages go out fast and the panel is very easy to use. Reliable service we can count on." },
+  {
+    name: "Mr. Ramesh", role: "Retail business owner",
+    text: "Our engagement and sales went up after we started targeted promotions with SMS Wala. Simple, fast and reliable."
+  },
+  {
+    name: "Mr. Sumit", role: "Education institute",
+    text: "Quick response from the team every time and a great return on what we spend. Highly recommended."
+  },
+  {
+    name: "Mrs. Kavita", role: "Healthcare",
+    text: "Messages go out fast and the panel is very easy to use. Reliable service we can count on."
+  },
 ];
 
 /* Apply the chosen theme straight away (before the page paints) */

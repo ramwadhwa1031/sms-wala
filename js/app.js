@@ -46,7 +46,7 @@
     ["transactional-sms.html", "Transactional SMS", "OTPs & alerts, 24/7", "otp", "var(--brand)"],
     ["promotional-sms.html", "Promotional SMS", "Offers to lakhs at once", "megaphone", "var(--brand-2)"],
     ["rcs-messaging.html", "RCS Messaging", "Rich, branded messages", "rcs", "#7C3AED"],
-    ["whatsapp.html", "WhatsApp Business", "Bulk WA & official API", "whatsapp", "#16A34A"],
+    ["whatsapp.html", "Meta WhatsApp Business", "Meta WA Business API", "whatsapp", "#16A34A"],
     ["voice-call.html", "Voice Call & IVR", "Voice, IVR, toll-free", "voice", "#F59E0B"],
     ["dlt-priority-support.html", "DLT Priority Support", "Registration done for you", "shield", "#2563EB"],
   ];
@@ -97,7 +97,7 @@
     <div><h4>Company</h4><a href="about.html">About Us</a><a href="pricing.html">Pricing</a><a href="client-area.html">Client Area</a><a href="contact.html">Contact</a><a href="contact.html#pay">Payment</a></div>
     <div><h4>Reach us</h4><p class="js-address"></p><a class="js-call js-sales"></a><a class="js-support js-support-num"></a><a class="js-mail js-email"></a></div>
   </div>
-  <div class="container footer__bottom"><span>© <span class="js-year"></span> SMSWALA. All rights reserved.</span></div></footer>`;
+  <div class="container footer__bottom"><span>© <span class="js-year"></span> SMSWALA. All rights reserved.</span><span class="footer__company">A venture of <strong>KINGFINITY 7 MARKETING HUB PRIVATE LIMITED</strong></span></div></footer>`;
 
   const tab = (href, ic, label, key) => `<a href="${href}" class="${key ? "is-active" : ""}">${icon(ic)}<span>${label}</span></a>`;
   const tabbar = `<nav class="tabbar" aria-label="App navigation">
@@ -337,31 +337,108 @@
   const pc = $("#pricing");
   if (pc) {
     const PR = window.PRICING; const names = Object.keys(PR.plans); let curP = names[0];
-    const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
-    $("#ptabs").innerHTML = names.map((n, i) => `<button class="seg__b ${i ? "" : "is-active"}" data-p="${esc(n)}">${esc(n)}</button>`).join("");
-    const range = $("#pqty"), out = (id) => $("#" + id);
-    const rateFor = (q) => { const t = PR.plans[curP]; let r = t[0].paise; t.forEach((x) => { if (q >= x.qty) r = x.paise; }); return r; };
-    const calc = () => {
-      const q = +range.value, r = rateFor(q), base = q * r / 100, gst = base * PR.gst / 100;
-      out("pq").textContent = q.toLocaleString("en-IN"); out("pr").textContent = r + " paise";
-      out("pb").textContent = fmt(base); out("pg").textContent = fmt(gst); out("pt").textContent = fmt(base + gst);
-      range.style.setProperty("--p", ((q - range.min) / (range.max - range.min)) * 100 + "%");
-      out("pbuy").href = wa(`Hi SMS Wala, I want to buy ${q.toLocaleString("en-IN")} ${curP} at ${r} paise (${fmt(base)} + GST).`);
+    let qty = 100000;
+    const fmt = (n) => {
+      const r = Math.round(n * 1000) / 1000;
+      if (Math.abs(r - Math.round(r)) < 1e-6) return "₹" + Math.round(r).toLocaleString("en-IN");
+      const dec = Math.abs(r * 100 - Math.round(r * 100)) < 1e-6 ? 2 : 3;
+      return "₹" + r.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: dec });
     };
+    const PRESETS = [
+      [10000, "10,000"], [25000, "25,000"], [50000, "50,000"],
+      [100000, "1 Lakh"], [200000, "2 Lakh"], [500000, "5 Lakh"], [1000000, "10 Lakh"],
+    ];
+    $("#ptabs").innerHTML = names.map((n, i) => `<button class="seg__b ${i ? "" : "is-active"}" data-p="${esc(n)}">${esc(n)}</button>`).join("");
+    $("#ppresets").innerHTML = PRESETS.map(([v, lbl]) => `<button type="button" class="chip" data-q="${v}">${lbl}</button>`).join("");
+    const range = $("#pqty"), numIn = $("#pnum"), out = (id) => $("#" + id);
+
+    const getInfo = () => {
+      const t = PR.plans[curP][0];
+      const paise = t.perMsg ? t.paise : Math.round((t.price / t.qty) * 100);
+      const rateRs = paise / 100;
+      const unit = /Voice/.test(curP) ? "calls" : "messages";
+      const unitOne = /Voice/.test(curP) ? "call" : "message";
+      const rateLabel = paise >= 100 ? `${fmt(rateRs)} / ${unitOne}` : `${paise} paise / ${unitOne}`;
+      return { perMsg: !!t.perMsg, paise, rateRs, rateLabel, unit, unitOne };
+    };
+
+    const calc = (syncInput = true) => {
+      const info = getInfo();
+      const q = Math.max(1, Math.round(Number(qty) || 100000));
+      const base = q * info.rateRs;
+      const gst = base * PR.gst / 100;
+      const total = base + gst;
+      const min = +range.min || 1000, max = +range.max || 500000;
+      const clamped = Math.min(max, Math.max(min, q));
+      const pct = ((clamped - min) / (max - min)) * 100;
+
+      out("pkind").textContent = info.unit;
+      out("pq").textContent = q.toLocaleString("en-IN");
+      out("punit").textContent = q === 1 ? info.unitOne : info.unit;
+      out("pqr").textContent = q.toLocaleString("en-IN");
+      out("pr").textContent = info.rateLabel;
+      out("pb").textContent = fmt(base);
+      out("pg").textContent = fmt(gst);
+      out("pt").textContent = fmt(total);
+
+      range.value = clamped;
+      range.style.setProperty("--p", pct.toFixed(1) + "%");
+      if (syncInput && numIn) numIn.value = q;
+      $$("#ppresets .chip").forEach((c) => c.classList.toggle("is-active", +c.dataset.q === q));
+      out("pbuy").href = wa(`Hi SMS Wala, I want to buy ${q.toLocaleString("en-IN")} ${curP} at ${fmt(base)} + ${PR.gst}% GST (Total ${fmt(total)}).`);
+    };
+
     const cards = () => {
-      const t = PR.plans[curP];
-      $("#pcards").innerHTML = t.map((x, i) => {
-        const base = x.qty * x.paise / 100;
-        return `<div class="plan ${i === 2 ? "plan--hot" : ""} reveal is-in">${i === 2 ? '<span class="plan__badge">Most popular</span>' : ""}
-          <small>${esc(curP)}</small><h3>${x.qty.toLocaleString("en-IN")} <span>messages</span></h3>
+      const info = getInfo();
+      let features;
+      if (info.perMsg) features = `<li>${icon("check")} Official Meta API</li><li>${icon("check")} Green tick eligible</li><li>${icon("check")} Templates &amp; catalogs</li><li>${icon("check")} Real-time analytics</li>`;
+      else if (/Voice/.test(curP)) features = `<li>${icon("check")} Any language TTS</li><li>${icon("check")} Press 1 leads</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} IVR compatible</li>`;
+      else if (/RCS/.test(curP)) features = `<li>${icon("check")} Rich media &amp; buttons</li><li>${icon("check")} Verified brand</li><li>${icon("check")} No app download</li><li>${icon("check")} Delivery reports</li>`;
+      else if (/WhatsApp/.test(curP)) features = `<li>${icon("check")} Media &amp; buttons</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} Easy panel</li><li>${icon("check")} Lifetime validity</li>`;
+      else if (/OTP/.test(curP)) features = `<li>${icon("check")} DND numbers allowed</li><li>${icon("check")} 24/7 delivery</li><li>${icon("check")} Sub-second latency</li><li>${icon("check")} Delivery reports</li>`;
+      else if (/Trans/.test(curP)) features = `<li>${icon("check")} DND numbers allowed</li><li>${icon("check")} 24/7 delivery</li><li>${icon("check")} Free setup &amp; panel</li><li>${icon("check")} Delivery reports</li>`;
+      else features = `<li>${icon("check")} Free setup &amp; panel</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} Free DND scrubbing</li><li>${icon("check")} Lifetime validity</li>`;
+
+      const tiers = info.perMsg
+        ? [{ q: 1, badge: "Per Message" }, { q: 10000, badge: "Starter" }, { q: 100000, badge: "1 Lakh Pack", hot: true }, { q: 500000, badge: "Bulk Pack" }]
+        : [{ q: 25000, badge: "Starter" }, { q: 50000, badge: "Growth" }, { q: 100000, badge: "1 Lakh Pack", hot: true }, { q: 500000, badge: "5 Lakh Pack" }];
+
+      $("#pcards").innerHTML = tiers.map((t) => {
+        const base = t.q * info.rateRs;
+        const gst = base * PR.gst / 100;
+        const total = base + gst;
+        const title = t.q === 1 ? `Per ${info.unitOne === "call" ? "Call" : "Message"}` : `${t.q.toLocaleString("en-IN")} <span>${info.unit}</span>`;
+        return `<div class="plan${t.hot ? " plan--hot" : ""} reveal is-in"><span class="plan__badge">${t.badge}</span>
+          <small>${esc(curP)}</small><h3>${title}</h3>
           <div class="plan__price">${fmt(base)}<small> + ${PR.gst}% GST</small></div>
-          <div class="plan__rate">${x.paise} paise per message</div>
-          <ul><li>${icon("check")} Free setup & panel</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} ${/Trans/.test(curP) ? "DND numbers allowed, 24/7" : "Free DND scrubbing"}</li><li>${icon("check")} Lifetime validity</li></ul>
-          <a class="btn ${i === 2 ? "btn--primary" : "btn--ghost"} btn--block" target="_blank" rel="noopener" href="${wa(`Hi SMS Wala, I want the ${x.qty.toLocaleString("en-IN")} ${curP} plan (${fmt(base)} + GST).`)}">Buy now</a></div>`;
+          <div class="plan__rate">${info.rateLabel} · Total ${fmt(total)}</div>
+          <ul>${features}</ul>
+          <a class="btn ${t.hot ? "btn--primary" : "btn--ghost"} btn--block" target="_blank" rel="noopener" href="${wa(`Hi SMS Wala, I want ${t.q.toLocaleString("en-IN")} ${curP} at ${fmt(base)} + ${PR.gst}% GST (Total ${fmt(total)}).`)}">Buy now</a></div>`;
       }).join("");
     };
-    $("#ptabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; curP = b.dataset.p; $$("#ptabs button").forEach((x) => x.classList.toggle("is-active", x === b)); cards(); calc(); });
-    range.addEventListener("input", calc); cards(); calc();
+
+    range?.addEventListener("input", () => { qty = +range.value; calc(true); });
+    numIn?.addEventListener("input", () => {
+      const val = parseInt(numIn.value, 10);
+      if (!Number.isFinite(val) || val < 1) return;
+      qty = Math.min(10000000, val);
+      calc(false);
+    });
+    numIn?.addEventListener("blur", () => {
+      if (!numIn.value || +numIn.value < 1) qty = 1;
+      calc(true);
+    });
+    $("#ppresets")?.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      qty = +b.dataset.q; calc(true);
+    });
+    $("#ptabs").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      curP = b.dataset.p;
+      $$("#ptabs button").forEach((x) => x.classList.toggle("is-active", x === b));
+      cards(); calc(true);
+    });
+    cards(); calc(true);
   }
 
   /* ---------------- Reveal + counters ---------------- */
@@ -378,4 +455,103 @@
 
   bind(); startObservers();
   window.SW = { wa, tel, esc, icon, rebind: bind };
+
+  /* ---------------- Enquiry Popup (shows after 12 seconds) ---------------- */
+  (function initEnquiryPopup() {
+    // Don't show if already dismissed in this session
+    if (sessionStorage.getItem("sw_eq_closed")) return;
+
+    const overlay = document.createElement("div");
+    overlay.className = "enquiry-overlay";
+    overlay.id = "enquiryOverlay";
+    overlay.innerHTML = `
+      <div class="enquiry-popup">
+        <div class="enquiry-popup__header">
+          <button class="enquiry-popup__close" aria-label="Close" data-eq-close>&times;</button>
+          <h3><i>📩</i> Get a Free Consultation</h3>
+          <p>Share your details and our messaging expert will call you back within 5 minutes.</p>
+        </div>
+        <form class="enquiry-popup__body" id="enquiryForm" novalidate>
+          <div class="eq-row">
+            <div class="eq-field">
+              <label>Full Name <span>*</span></label>
+              <input type="text" name="name" placeholder="Your name" required />
+            </div>
+            <div class="eq-field">
+              <label>Mobile Number <span>*</span></label>
+              <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" required />
+            </div>
+          </div>
+          <div class="eq-row">
+            <div class="eq-field">
+              <label>Email</label>
+              <input type="email" name="email" placeholder="you@company.com" />
+            </div>
+            <div class="eq-field">
+              <label>Service Interested In <span>*</span></label>
+              <select name="service" required>
+                <option value="">Select a service</option>
+                <option>Bulk SMS</option>
+                <option>Promotional SMS</option>
+                <option>Transactional SMS</option>
+                <option>Meta WhatsApp Business</option>
+                <option>RCS Messaging</option>
+                <option>Voice Call & IVR</option>
+                <option>DLT Support</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="eq-field">
+            <label>Your Message</label>
+            <textarea name="msg" rows="2" placeholder="Tell us about your requirement..."></textarea>
+          </div>
+          <button type="submit" class="enquiry-popup__submit">${icon("whatsapp")} Send Enquiry via WhatsApp</button>
+          <div class="enquiry-popup__trust">
+            <span>${icon("shield")} No spam</span>
+            <span>${icon("bolt")} Reply in 5 min</span>
+            <span>${icon("check")} Free consultation</span>
+          </div>
+        </form>
+      </div>`;
+
+    document.body.appendChild(overlay);
+
+    const openPopup = () => { overlay.classList.add("is-open"); document.body.classList.add("no-scroll"); };
+    const closePopup = () => { overlay.classList.remove("is-open"); document.body.classList.remove("no-scroll"); sessionStorage.setItem("sw_eq_closed", "1"); };
+
+    // Show after 12 seconds
+    setTimeout(openPopup, 12000);
+
+    // Close handlers
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay || e.target.closest("[data-eq-close]")) closePopup();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("is-open")) closePopup(); });
+
+    // Form submit → WhatsApp
+    const form = overlay.querySelector("#enquiryForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = (n) => form.elements[n]?.value?.trim() || "";
+      let valid = true;
+      // Validate required fields
+      ["name", "phone", "service"].forEach((n) => {
+        const f = form.elements[n].closest(".eq-field");
+        f.classList.remove("eq-err");
+        if (!v(n) || (n === "phone" && !/^[6-9]\d{9}$/.test(v(n)))) { f.classList.add("eq-err"); valid = false; }
+      });
+      if (!valid) return;
+      const msg = [
+        "Hi SMS Wala, I'd like a free consultation.",
+        "Name: " + v("name"),
+        "Mobile: +91 " + v("phone"),
+        v("email") ? "Email: " + v("email") : "",
+        "Service: " + v("service"),
+        v("msg") ? "Message: " + v("msg") : "",
+      ].filter(Boolean).join("\n");
+      window.open(wa(msg), "_blank", "noopener");
+      closePopup();
+    });
+  })();
 })();

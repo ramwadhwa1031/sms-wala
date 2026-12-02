@@ -391,8 +391,8 @@ svg {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 245px;
-  background: linear-gradient(130deg, #2A0406 0%, var(--brand-deep) 36%, var(--brand) 78%, var(--brand-2) 100%);
+  width: 198px;
+  background: linear-gradient(130deg, #FFFFFF 0%, #FFFFFF 70%, #FFF1F0 100%);
   clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 0 100%);
   transition: background .28s ease;
 }
@@ -403,9 +403,9 @@ svg {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 245px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(255, 138, 128, .82) 48%, rgba(var(--brand2-rgb), .5));
-  clip-path: polygon(calc(100% - 2px) 0, 100% 0, calc(100% - 30px) 100%, calc(100% - 32px) 100%);
+  width: 198px;
+  background: linear-gradient(180deg, rgba(255, 138, 128, .92), var(--brand-2) 50%, var(--brand));
+  clip-path: polygon(calc(100% - 3px) 0, 100% 0, calc(100% - 30px) 100%, calc(100% - 33px) 100%);
   transition: background .28s ease;
 }
 
@@ -415,14 +415,48 @@ svg {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  padding: 0 28px 0 22px;
+  padding: 0 26px 0 24px;
+}
+
+.sw-logo {
+  display: block;
+  width: auto;
+  height: 46px;
+  fill: none;
+  flex: none;
+  overflow: visible;
+  transition: filter .28s ease;
+}
+
+.brand img,
+.brand .sw-logo {
+  height: 58px;
+  width: auto;
 }
 
 .brand img {
-  height: 44px;
-  width: auto;
-  filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, .35));
+  filter: none;
   transition: filter .28s ease;
+}
+
+.topbar:not(.is-scrolled) .brand .sw-logo {
+  --sw-env1: #FFFFFF;
+  --sw-env2: #FFF5F5;
+  --sw-env3: #FDE8E8;
+  --sw-flap1: #EF4444;
+  --sw-flap2: #B91C1C;
+  --sw-envstroke: #FFFFFF;
+  --sw-wing: rgba(0, 0, 0, .38);
+  --sw-fin: rgba(255, 255, 255, .28);
+  --sw-streak1: #FFFFFF;
+  --sw-streak2: #FFE4E6;
+  --sw-bar: #B91C1C;
+  --sw-sms: #FFFFFF;
+  --sw-wala: #FFFFFF;
+  --sw-in: #FFD2CE;
+  --sw-rule: rgba(255, 255, 255, .58);
+  --sw-sub: rgba(255, 255, 255, .9);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .28));
 }
 
 /* Light pill theme when scrolled */
@@ -442,7 +476,8 @@ svg {
   background: linear-gradient(180deg, rgba(var(--brand-rgb), .24), rgba(var(--brand2-rgb), .48) 50%, rgba(var(--brand-rgb), .2));
 }
 
-.topbar.is-scrolled .brand img {
+.topbar.is-scrolled .brand img,
+.topbar.is-scrolled .brand .sw-logo {
   filter: none;
 }
 
@@ -3662,7 +3697,8 @@ a.ccard:hover {
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--line);
-  height: 260px;
+  box-shadow: var(--shadow-sm);
+  height: 300px;
 }
 
 .map iframe {
@@ -4267,8 +4303,9 @@ a.ccard:hover {
   margin-bottom: 16px;
 }
 
-.footer__logo img {
-  height: 48px;
+.footer__logo img,
+.footer__logo .sw-logo {
+  height: 76px;
   width: auto;
 }
 
@@ -5010,8 +5047,9 @@ a.footer__ritem:hover {
     padding: 0 16px 0 14px;
   }
 
-  .brand img {
-    height: 34px;
+  .brand img,
+  .brand .sw-logo {
+    height: 44px;
   }
 
   .topbar__actions {
@@ -5711,15 +5749,16 @@ a.footer__ritem:hover {
 
   .topbar__bg::before,
   .topbar__bg::after {
-    width: 142px;
+    width: 146px;
   }
 
   .brand {
     padding: 0 12px 0 12px;
   }
 
-  .brand img {
-    height: 30px;
+  .brand img,
+  .brand .sw-logo {
+    height: 38px;
   }
 
   .icon-btn {

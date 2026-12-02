@@ -77,8 +77,6 @@
       <span class="utility__dot" aria-hidden="true">•</span>
       <span class="utility__item">${icon("bolt")} Welcome to SMS WALA – Business Communication Solutions</span>
       <span class="utility__dot" aria-hidden="true">•</span>
-      <a class="utility__item js-support"${ti}>${icon("headset")} Support: <b class="js-support-num"></b></a>
-      <span class="utility__dot" aria-hidden="true">•</span>
       <a class="utility__item js-mail"${ti}>${icon("mail")} <span class="js-email"></span></a>
       <span class="utility__dot" aria-hidden="true">•</span>`;
   };
@@ -92,7 +90,7 @@
   </div>
   <header class="topbar" id="topbar"><div class="container topbar__in">
     <div class="topbar__bg" aria-hidden="true"></div>
-    <a href="index.html" class="brand"><img src="assets/logo.png" alt="SMSWala.in" /></a>
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="SMSWala India" /></a>
     <nav class="nav" aria-label="Main">
       ${A("index.html", "Home")}
       ${A("about.html", "About Us")}
@@ -175,7 +173,7 @@
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <a href="index.html" class="footer__logo"><img src="assets/logo.png" alt="SMSWala.in" /></a>
+        <a href="index.html" class="footer__logo"><img src="assets/logo.png" alt="SMSWala India" /></a>
         <p>Trustworthy high-volume bulk SMS, WhatsApp, RCS and voice messaging for businesses and organisations across India.</p>
         <div class="social">
           <a class="js-fb" aria-label="Facebook">${icon("fb")}</a>
@@ -257,8 +255,8 @@
     $$(".js-support-num").forEach((e) => (e.textContent = S.phoneSupport));
     $$(".js-email").forEach((e) => (e.textContent = S.email));
     $$(".js-address").forEach((e) => (e.textContent = S.address));
-    $$(".js-fb").forEach((a) => (a.href = S.facebook || "#"));
-    $$(".js-ig").forEach((a) => (a.href = S.instagram || "#"));
+    $$(".js-fb").forEach((a) => { a.href = S.facebook || "#"; if (/^https?:/.test(a.href)) { a.target = "_blank"; a.rel = "noopener"; } });
+    $$(".js-ig").forEach((a) => { a.href = S.instagram || "#"; if (/^https?:/.test(a.href)) { a.target = "_blank"; a.rel = "noopener"; } });
     $$(".js-year").forEach((e) => (e.textContent = new Date().getFullYear()));
     $$(".js-map").forEach((f) => (f.src = S.mapEmbed));
   };

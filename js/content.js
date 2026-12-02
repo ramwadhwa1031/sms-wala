@@ -15,9 +15,9 @@ window.SITE = {
   whatsapp: "919751597514",            // country code + number, no spaces or +
   email: "office@smswala.in",
   address: "SCO 1959, Rajpura, Patiala (Pb.) - 140401",
-  mapEmbed: "https://maps.google.com/maps?q=SCO%201959%2C%20Rajpura%2C%20Patiala%20(Punjab)%20140401&t=m&z=12&output=embed&iwloc=near",
-  facebook: "#",
-  instagram: "#",
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6877.706507786352!2d76.57881081104277!3d30.468594316894922!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fdd00179752d9%3A0xc2f592df9aced73e!2sSMSWala%20India!5e0!3m2!1sen!2sin!4v1796189563473!5m2!1sen!2sin",
+  facebook: "https://www.facebook.com/share/1BjtsowYGq/?mibextid=wwXIfr",
+  instagram: "https://www.instagram.com/smswala.in?gwpx=MWJxbnk1bjlremJrcA==",
 };
 
 /* --------------------------------------------------------------------------

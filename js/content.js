@@ -14,8 +14,8 @@ window.SITE = {
   phoneSupport: "+91 88013 88012",
   whatsapp: "919751597514",            // country code + number, no spaces or +
   email: "office@smswala.in",
-  address: "Punjab",
-  mapEmbed: "https://maps.google.com/maps?q=Rajpura%2C%20District%20Patiala%20(Punjab)%20140401&t=m&z=12&output=embed&iwloc=near",
+  address: "SCO 1959, Rajpura, Patiala (Pb.) - 140401",
+  mapEmbed: "https://maps.google.com/maps?q=SCO%201959%2C%20Rajpura%2C%20Patiala%20(Punjab)%20140401&t=m&z=12&output=embed&iwloc=near",
   facebook: "#",
   instagram: "#",
 };
@@ -164,12 +164,69 @@ window.PRICING = {
     "SMS Marketing": [{ qty: 100000, price: 8000 }],
     "SMS Transactional": [{ qty: 100000, price: 10000 }],
     "Virtual WhatsApp Marketing": [{ qty: 100000, price: 6000 }],
-    "Meta WhatsApp Utility": [{ qty: 1, paise: 25, perMsg: true }],
-    "Meta WhatsApp Marketing": [{ qty: 1, paise: 100, perMsg: true }],
+    "Business Whatsapp (Meta)": [{ qty: 1, paise: 50, perMsg: true }],
+    "WhatsApp Business API": [
+      { key: "utility", label: "Utility Messages", qty: 1, paise: 25, perMsg: true },
+      { key: "marketing", label: "Marketing Messages", qty: 1, paise: 100, perMsg: true },
+    ],
     "Voice (OBD)": [{ qty: 100000, price: 17000 }],
     "RCS Messaging": [{ qty: 100000, price: 25000 }],
   },
 };
+
+window.DLT_PRICING = [
+  {
+    kicker: "DLT SUPPORT",
+    title: "DLT <span>(Template)</span>",
+    name: "DLT (Template)",
+    price: 3999,
+    validity: "Validity: ONE TIME",
+    features: ["DLT Registration", "Sender ID", "Template Registration", "One Time", "We accept Online/Offline Payment"],
+  },
+  {
+    kicker: "DLT SUPPORT",
+    title: "DLT Registration <span>(Complete)</span>",
+    name: "DLT Registration (Complete - 1 Month)",
+    price: 5999,
+    validity: "Validity: ONE MONTH",
+    badge: "Most popular",
+    hot: true,
+    features: ["DLT Registration", "Sender ID", "Template Registration", "One Month", "We accept Online/Offline Payment"],
+  },
+  {
+    kicker: "DLT PRIORITY SUPPORT",
+    title: "DLT <span>(Complete)</span>",
+    name: "DLT (Complete - 1 Year)",
+    price: 9999,
+    validity: "Validity: ONE YEAR",
+    features: ["DLT Registration", "Sender ID", "Template Registration", "One Year", "We accept Online/Offline Payment"],
+  },
+];
+
+window.CLIENT_LOGOS = [
+  { name: "Marwadi University", logo: "assets/clients/marwadi-university.svg" },
+  { name: "RIMT University", logo: "assets/clients/rimt-university.jpg" },
+  { name: "Punjabi University", logo: "assets/clients/punjabi-university.avif" },
+  { name: "Amity University", logo: "assets/clients/amity-university.png" },
+  { name: "JK Business School", logo: "assets/clients/jk-business-school.png" },
+  { name: "Genesis Classes", logo: "assets/clients/genesis-classes.png" },
+  { name: "Adesh University", logo: "assets/clients/adesh-university.png" },
+  { name: "Sportking", logo: "assets/clients/sportking.png" },
+  { name: "AECC Global", logo: "assets/clients/aecc-global.png" },
+  { name: "Tallento.ai", logo: "assets/clients/tallento-ai.png" },
+  { name: "Kidzee School", logo: "assets/clients/kidzee-school.svg" },
+  { name: "Jaipuria School", logo: "assets/clients/jaipuria-school.png" },
+  { name: "Uttarakhand Sports Board", logo: "assets/clients/uttarakhand-sports-board.png" },
+  { name: "OPJS University", logo: "assets/clients/opjs-university.png" },
+  { name: "Sanfort Schools", logo: "assets/clients/sanfort-schools.png" },
+  { name: "Studd Muffyn", logo: "assets/clients/studd-muffyn.avif" },
+  { name: "Nuskhe By Paras", logo: "assets/clients/nuskhe-by-paras.avif" },
+  { name: "Adhunik Crop Care", logo: "assets/clients/adhunik-crop-care.avif" },
+  { name: "Avantika University", logo: "assets/clients/avantika-university.svg" },
+  { name: "Duratech Cement", logo: "assets/clients/duratech-cement.png" },
+  { name: "Headmasters", logo: "assets/clients/headmasters.webp" },
+  { name: "Octave Clothing", logo: "assets/clients/octave-clothing.webp" },
+];
 
 window.TESTIMONIALS = [
   {

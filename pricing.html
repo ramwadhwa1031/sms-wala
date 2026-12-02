@@ -25,17 +25,18 @@
 <main>
 <section class="phero phero--simple"><div class="hero__dots"></div><div class="container phero__in"><div>
   <div class="crumbs"><a href="index.html">Home</a> / Pricing</div><h1>Simple pricing. <span class='grad'>No hidden fees.</span></h1><p>Pick a service, slide to your volume and see your price instantly. Free setup, lifetime validity, GST extra.</p></div></div></section>
-<section class="section section--soft" id="pricing" style="padding-top:40px;padding-bottom:150px"><div class="container">
+<section class="section section--soft" id="pricing" style="padding-top:40px;padding-bottom:70px"><div class="container">
  <div class="center"><div class="seg" id="ptabs"></div></div>
  <div class="calc reveal">
   <div class="calc__l">
+   <div class="calc__sub" id="psub" hidden></div>
    <h3>How many <span id="pkind">messages</span> do you need?</h3>
    <div class="calc__qrow">
     <div class="calc__q"><span id="pq">1,00,000</span> <small id="punit">messages</small></div>
-    <label class="calc__inp"><span>Enter qty</span><input type="number" id="pnum" min="1" max="10000000" step="100" value="100000" aria-label="Exact number of messages" /></label>
+    <label class="calc__inp"><span>Enter qty</span><input type="number" id="pnum" min="100000" max="10000000" step="100" value="100000" aria-label="Exact number of messages" /></label>
    </div>
-   <input type="range" id="pqty" min="1000" max="500000" step="1000" value="100000" aria-label="Number of messages" />
-   <div class="calc__marks"><span>1,000</span><span>2,50,000</span><span>5,00,000</span></div>
+   <input type="range" id="pqty" min="100000" max="1000000" step="1000" value="100000" aria-label="Number of messages" />
+   <div class="calc__marks"><span>1,00,000</span><span>5,50,000</span><span>10,00,000</span></div>
    <div class="chips calc__presets" id="ppresets"></div>
    <p style="color:var(--muted);margin:18px 0 0;font-size:.9rem">Need custom enterprise volume above 10 Lakh? <a class="js-wa" style="color:var(--brand);font-weight:700">Get a custom quote</a></p>
   </div>
@@ -48,7 +49,11 @@
    <a class="btn btn--white btn--lg btn--block" id="pbuy" target="_blank" rel="noopener">Buy on WhatsApp</a>
   </div>
  </div>
- <div class="plans" id="pcards"></div>
+ <div id="pcards"></div>
+</div></section>
+<section class="section" id="dlt-pricing" style="padding-bottom:150px"><div class="container">
+ <div class="head reveal"><span class="eyebrow">DLT Pricing</span><h2>DLT Registration Pricing</h2><p>KINGFINITY 7 MARKETING HUB PRIVATE LIMITED ID: 170216859633028307</p></div>
+ <div class="plans plans--3" id="dltPlans"></div>
 </div></section>
 </main>
 </body>

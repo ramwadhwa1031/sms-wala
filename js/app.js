@@ -37,6 +37,17 @@
     bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     headset: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>',
     check: '<path d="m5 12 5 5 9-10"/>',
+    send: '<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/>',
+    layers: '<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    chevRight: '<path d="m9 18 6-6-6-6"/>',
+    fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    ig: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+    li: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    yt: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
   };
   const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k] || P.sms}</svg>`;
   window.SW_ICON = icon;
@@ -46,7 +57,8 @@
     ["transactional-sms.html", "Transactional SMS", "OTPs & alerts, 24/7", "otp", "var(--brand)"],
     ["promotional-sms.html", "Promotional SMS", "Offers to lakhs at once", "megaphone", "var(--brand-2)"],
     ["rcs-messaging.html", "RCS Messaging", "Rich, branded messages", "rcs", "#7C3AED"],
-    ["whatsapp.html", "Meta WhatsApp Business", "Meta WA Business API", "whatsapp", "#16A34A"],
+    ["whatsapp.html", "Business Whatsapp (Meta)", "Utility & Marketing · 50p", "whatsapp", "#16A34A"],
+    ["whatsapp-business-api.html", "WhatsApp Business API", "25p Utility · ₹1 Marketing", "api", "#0F766E"],
     ["voice-call.html", "Voice Call & IVR", "Voice, IVR, toll-free", "voice", "#F59E0B"],
     ["dlt-priority-support.html", "DLT Priority Support", "Registration done for you", "shield", "#2563EB"],
   ];
@@ -56,14 +68,30 @@
   const isSvc = services.some((s) => s[0] === cur) || cur === "services.html";
   const A = (href, label, extra = "") => `<a href="${href}" class="${cur === href ? "is-active" : ""} ${extra}">${label}</a>`;
 
+  const marqueeRow = (dup = false) => {
+    const ti = dup ? ' tabindex="-1"' : "";
+    return `
+      <span class="utility__item">${icon("layers")} Bulk SMS | WhatsApp | Voice Calls | RCS Messaging</span>
+      <span class="utility__dot" aria-hidden="true">•</span>
+      <a class="utility__item js-call"${ti}>${icon("tollfree")} Call us: <b class="js-sales"></b></a>
+      <span class="utility__dot" aria-hidden="true">•</span>
+      <span class="utility__item">${icon("bolt")} Welcome to SMS WALA – Business Communication Solutions</span>
+      <span class="utility__dot" aria-hidden="true">•</span>
+      <a class="utility__item js-support"${ti}>${icon("headset")} Support: <b class="js-support-num"></b></a>
+      <span class="utility__dot" aria-hidden="true">•</span>
+      <a class="utility__item js-mail"${ti}>${icon("mail")} <span class="js-email"></span></a>
+      <span class="utility__dot" aria-hidden="true">•</span>`;
+  };
+
   const header = `
-  <div class="utility"><div class="container utility__in">
-    <a class="js-call"><svg viewBox="0 0 24 24">${P.tollfree}</svg> Sales: <b class="js-sales"></b></a>
-    <a class="js-mail"><svg viewBox="0 0 24 24">${P.mail}</svg> <span class="js-email"></span></a>
-    <span class="utility__sp"></span>
-    <a class="js-support"><svg viewBox="0 0 24 24">${P.headset}</svg> Support: <b class="js-support-num"></b></a>
-  </div></div>
+  <div class="utility" aria-label="Announcements and contact bar">
+    <div class="utility__track">
+      <div class="utility__group">${marqueeRow(false)}</div>
+      <div class="utility__group" aria-hidden="true">${marqueeRow(true)}</div>
+    </div>
+  </div>
   <header class="topbar" id="topbar"><div class="container topbar__in">
+    <div class="topbar__bg" aria-hidden="true"></div>
     <a href="index.html" class="brand"><img src="assets/logo.png" alt="SMSWala.in" /></a>
     <nav class="nav" aria-label="Main">
       ${A("index.html", "Home")}
@@ -80,24 +108,122 @@
       ${A("pricing.html", "Pricing")}
       ${A("contact.html", "Contact")}
     </nav>
-    <a href="index.html#studio" class="btn btn--primary topbar__cta">${icon("play")} Live demo</a>
-    <div class="appbar"><a class="icon-btn js-call" aria-label="Call">${icon("tollfree")}</a><button class="icon-btn js-menu" aria-label="Menu">${icon("menu")}</button></div>
+    <span class="topbar__sep" aria-hidden="true"></span>
+    <div class="topbar__actions">
+      <a class="btn topbar__phone js-call">${icon("tollfree")} <span class="js-sales"></span></a>
+      <button type="button" class="btn topbar__quote js-quote">${icon("send")} Get a Quote ${icon("arrow")}</button>
+    </div>
+    <div class="appbar"><a class="icon-btn js-call" aria-label="Call">${icon("tollfree")}</a><button type="button" class="btn appbar__quote js-quote">${icon("send")} Get Quote</button><button class="icon-btn js-menu" aria-label="Menu">${icon("menu")}</button></div>
   </div></header>`;
 
+  const megaphoneSvg = `<svg viewBox="0 0 160 130" class="cta-band__art" aria-hidden="true">
+    <defs>
+      <linearGradient id="mgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E5E7EB"/></linearGradient>
+      <linearGradient id="mgRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5B50"/><stop offset="1" stop-color="#A51E22"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".9">
+      <path d="M20 28 L40 42" stroke-width="5"/><path d="M10 56 L36 60" stroke-width="5"/><path d="M22 84 L42 74" stroke-width="5"/>
+    </g>
+    <g transform="rotate(-14 96 64)">
+      <path d="M92 84 L106 114 C108 119 102 124 96 121 L82 90 Z" fill="#991B1B" stroke="none"/>
+      <path d="M52 44 L122 24 L122 96 L52 76 Z" fill="url(#mgBody)" stroke="none"/>
+      <ellipse cx="122" cy="60" rx="14" ry="36" fill="url(#mgRed)" stroke="#fff" stroke-width="2.5"/>
+      <ellipse cx="122" cy="60" rx="6" ry="18" fill="#7F1416" stroke="none"/>
+      <rect x="44" y="45" width="16" height="30" rx="8" fill="url(#mgRed)" stroke="none"/>
+      <circle cx="44" cy="60" r="8" fill="#FCA5A5" stroke="none"/>
+    </g>
+  </svg>`;
+
+  const footerPhoneSvg = `<svg viewBox="0 0 210 220" class="footer__artsvg" aria-hidden="true">
+    <defs>
+      <linearGradient id="fpBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D2A32"/><stop offset="1" stop-color="#111015"/></linearGradient>
+      <linearGradient id="fpRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EF4444"/><stop offset="1" stop-color="#A51E22"/></linearGradient>
+      <linearGradient id="fpRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E03A2F" stop-opacity="0"/><stop offset=".35" stop-color="#E03A2F"/><stop offset=".85" stop-color="#FCA5A5"/><stop offset="1" stop-color="#E03A2F" stop-opacity="0"/></linearGradient>
+    </defs>
+    <ellipse cx="115" cy="188" rx="64" ry="11" fill="rgba(165,30,34,.12)" stroke="none"/>
+    <g transform="rotate(11 115 112)">
+      <rect x="74" y="28" width="84" height="156" rx="18" fill="url(#fpBody)" stroke="#4B4652" stroke-width="2"/>
+      <rect x="80" y="34" width="72" height="144" rx="13" fill="#FFF8F8" stroke="none"/>
+      <rect x="102" y="39" width="28" height="6" rx="3" fill="#1E1B24" stroke="none"/>
+      <rect x="90" y="58" width="52" height="14" rx="5" fill="#FDE8E8" stroke="none"/>
+      <rect x="90" y="78" width="40" height="8" rx="4" fill="#F3E5E5" stroke="none"/>
+      <rect x="90" y="138" width="52" height="20" rx="7" fill="#FDE8E8" stroke="none"/>
+    </g>
+    <path d="M30 120 C24 152 72 178 134 166 C188 156 204 126 174 108" fill="none" stroke="url(#fpRing)" stroke-width="3.5" stroke-linecap="round"/>
+    <g transform="translate(36 52) rotate(-8)">
+      <rect width="58" height="40" rx="11" fill="url(#fpRed)" stroke="none"/>
+      <path d="M14 40 L10 51 L26 40 Z" fill="#A51E22" stroke="none"/>
+      <circle cx="17" cy="20" r="3.6" fill="#fff" stroke="none"/><circle cx="29" cy="20" r="3.6" fill="#fff" stroke="none"/><circle cx="41" cy="20" r="3.6" fill="#fff" stroke="none"/>
+    </g>
+    <g transform="translate(88 122) rotate(10)">
+      <rect width="62" height="42" rx="9" fill="#FFF1F1" stroke="#F8B4B4" stroke-width="1.5"/>
+      <path d="M4 5 L31 24 L58 5" fill="none" stroke="#E03A2F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="56" cy="4" r="10" fill="#DC2626" stroke="#fff" stroke-width="2"/>
+      <text x="56" y="8" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" stroke="none">1</text>
+    </g>
+  </svg>`;
+
   const footer = `
-  <section class="cta-band"><div class="container cta-band__in" data-fx-stream>
-    <div><h2>Ready to reach your customers?</h2><p>Talk to our team and go live today. Free setup, no hidden charges.</p></div>
-    <div class="cta-band__btns"><a class="btn btn--white btn--lg js-wa">${icon("whatsapp")} WhatsApp us</a><a class="btn btn--outline-white btn--lg js-call">Call sales</a></div>
+  <section class="cta-band"><div class="container cta-band__wrap">
+    <div class="cta-band__in" data-fx-stream>
+      <div class="cta-band__copy"><h2>Ready to reach <span>your customers?</span></h2><p>Talk to our team and go live today. Free setup, no hidden charges.</p></div>
+      <span class="cta-band__sep" aria-hidden="true"></span>
+      <div class="cta-band__btns"><a class="btn btn--white btn--lg js-wa">${icon("whatsapp")} WhatsApp Us</a><a class="btn btn--outline-white btn--lg js-call">${icon("tollfree")} Call Sales</a></div>
+    </div>
+    ${megaphoneSvg}
   </div></section>
-  <footer class="footer"><div class="container footer__grid">
-    <div><span class="footer__logo"><img src="assets/logo.png" alt="SMSWala.in" /></span>
-      <p>Trustworthy high-volume bulk SMS, WhatsApp, RCS and voice messaging for businesses and organisations across India.</p>
-      <div class="social"><a class="js-fb" aria-label="Facebook">f</a><a class="js-ig" aria-label="Instagram">◎</a><a class="js-wa" aria-label="WhatsApp">${icon("whatsapp")}</a></div></div>
-    <div><h4>Services</h4>${services.map((s) => `<a href="${s[0]}">${s[1]}</a>`).join("")}</div>
-    <div><h4>Company</h4><a href="about.html">About Us</a><a href="pricing.html">Pricing</a><a href="client-area.html">Client Area</a><a href="contact.html">Contact</a><a href="contact.html#pay">Payment</a></div>
-    <div><h4>Reach us</h4><p class="js-address"></p><a class="js-call js-sales"></a><a class="js-support js-support-num"></a><a class="js-mail js-email"></a></div>
-  </div>
-  <div class="container footer__bottom"><span>© <span class="js-year"></span> SMSWALA. All rights reserved.</span><span class="footer__company">A venture of <strong>KINGFINITY 7 MARKETING HUB PRIVATE LIMITED</strong></span></div></footer>`;
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo"><img src="assets/logo.png" alt="SMSWala.in" /></a>
+        <p>Trustworthy high-volume bulk SMS, WhatsApp, RCS and voice messaging for businesses and organisations across India.</p>
+        <div class="social">
+          <a class="js-fb" aria-label="Facebook">${icon("fb")}</a>
+          <a class="js-ig" aria-label="Instagram">${icon("ig")}</a>
+          <a class="js-li" href="contact.html" aria-label="LinkedIn">${icon("li")}</a>
+          <a class="js-yt" href="index.html#studio" aria-label="YouTube">${icon("yt")}</a>
+          <a class="js-wa" aria-label="WhatsApp">${icon("whatsapp")}</a>
+        </div>
+      </div>
+      <div class="footer__col footer__col--svc">
+        <h4>${icon("layers")} Our Services</h4>
+        ${services.map((s) => `<a href="${s[0]}" class="footer__link"><i class="footer__lic">${icon(s[3])}</i><span>${s[1]}</span><i class="footer__chev">${icon("chevRight")}</i></a>`).join("")}
+      </div>
+      <div class="footer__col">
+        <h4>${icon("link")} Quick Links</h4>
+        ${[["about.html", "About Us"], ["pricing.html", "Pricing"], ["client-area.html", "Client Area"], ["contact.html", "Contact"], ["contact.html#pay", "Payment"]].map(([h, lbl]) => `<a href="${h}" class="footer__link"><span>${lbl}</span><i class="footer__chev">${icon("chevRight")}</i></a>`).join("")}
+      </div>
+      <div class="footer__col footer__reach">
+        <h4>${icon("pin")} Reach Us</h4>
+        <div class="footer__ritem"><i class="footer__lic">${icon("pin")}</i><span class="js-address"></span></div>
+        <a class="footer__ritem js-call"><i class="footer__lic">${icon("tollfree")}</i><span>Sales: <b class="js-sales"></b></span></a>
+        <a class="footer__ritem js-support"><i class="footer__lic">${icon("headset")}</i><span>Support: <b class="js-support-num"></b></span></a>
+        <a class="footer__ritem js-mail"><i class="footer__lic">${icon("mail")}</i><span class="js-email"></span></a>
+      </div>
+      <div class="footer__art">${footerPhoneSvg}</div>
+    </div>
+    <div class="container">
+      <div class="footer__trust">
+        <div class="ftrust"><i>${icon("rocket")}</i><div><b>High Delivery Rate</b><small>Fast, reliable &amp; scalable platform</small></div></div>
+        <div class="ftrust"><i>${icon("shield")}</i><div><b>Secure &amp; Compliant</b><small>DLT &amp; TRAI guidelines ready</small></div></div>
+        <div class="ftrust"><i>${icon("users")}</i><div><b>Trusted by Businesses</b><small>Across multiple industries</small></div></div>
+        <div class="ftrust"><i>${icon("headset")}</i><div><b>Dedicated Support</b><small>From setup to scale</small></div></div>
+      </div>
+    </div>
+    <div class="footer__wave-wrap">
+      <svg class="footer__wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="fwGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5C0A0D"/><stop offset=".5" stop-color="#A51E22"/><stop offset="1" stop-color="#E03A2F"/></linearGradient></defs>
+        <path d="M0,10 C240,52 500,56 800,28 C1080,4 1280,-2 1440,4 L1440,64 L0,64 Z" fill="rgba(224,58,47,.16)" stroke="none"/>
+        <path d="M0,20 C220,54 480,56 780,34 C1060,14 1260,2 1440,12 L1440,64 L0,64 Z" fill="url(#fwGrad)" stroke="none"/>
+        <path d="M0,20 C220,54 480,56 780,34 C1060,14 1260,2 1440,12 C1260,8 1060,20 780,39 C480,60 220,58 0,24 Z" fill="rgba(255,255,255,.15)" stroke="none"/>
+      </svg>
+      <div class="container footer__bottom">
+        <span>© <span class="js-year"></span> SMSWALA. All rights reserved.</span>
+        <span class="footer__sep" aria-hidden="true">|</span>
+        <span class="footer__company">A venture of <strong>KINGFINITY 7 MARKETING HUB PRIVATE LIMITED</strong></span>
+      </div>
+    </div>
+  </footer>`;
 
   const tab = (href, ic, label, key) => `<a href="${href}" class="${key ? "is-active" : ""}">${icon(ic)}<span>${label}</span></a>`;
   const tabbar = `<nav class="tabbar" aria-label="App navigation">
@@ -110,7 +236,7 @@
   <div class="sheet" id="menuSheet" aria-hidden="true"><div class="sheet__bg" data-close></div><div class="sheet__panel"><div class="sheet__grab"></div>
     <div class="menu-grid">
       ${[["index.html", "Home", "home"], ["about.html", "About Us", "user"], ["services.html", "Services", "grid"], ["pricing.html", "Pricing", "tag"], ["client-area.html", "Client Area", "wallet"], ["contact.html", "Contact", "mail"]]
-        .map((m) => `<a href="${m[0]}" class="${cur === m[0] ? "is-active" : ""}"><i>${icon(m[2])}</i>${m[1]}</a>`).join("")}
+      .map((m) => `<a href="${m[0]}" class="${cur === m[0] ? "is-active" : ""}"><i>${icon(m[2])}</i>${m[1]}</a>`).join("")}
     </div>
     <h5 class="menu-h">Services</h5>
     <div class="menu-list">${services.map((s) => `<a href="${s[0]}" style="--c:${s[4]}"><i>${icon(s[3])}</i>${s[1]}</a>`).join("")}</div>
@@ -231,7 +357,7 @@
       arts[cur].classList.add("is-on"); arts[cur].removeAttribute("aria-hidden");
       tbs[cur].classList.add("is-on"); tbs[cur].setAttribute("aria-selected", "true");
       tabs.scrollTo({ left: tbs[cur].offsetLeft - tabs.clientWidth / 2 + tbs[cur].clientWidth / 2, behavior: "smooth" });
-      if (vids[cur]) { try { vids[cur].currentTime = 0; } catch (e) {} }
+      if (vids[cur]) { try { vids[cur].currentTime = 0; } catch (e) { } }
       playCur();
       const nx = vids[(cur + 1) % slides.length]; if (nx && nx.preload === "none" && !small) { nx.preload = "auto"; nx.load(); }
     };
@@ -272,6 +398,28 @@
     new IntersectionObserver((en) => { visible = en[0].isIntersecting; playCur(); }, { threshold: 0.25 }).observe(vh);
     document.addEventListener("visibilitychange", () => { visible = !document.hidden; playCur(); });
     playCur();
+  }
+
+  /* ---------------- Client logos marquee ---------------- */
+  const cl = $("#clientLogos");
+  if (cl && Array.isArray(window.CLIENT_LOGOS) && window.CLIENT_LOGOS.length) {
+    const logos = window.CLIENT_LOGOS;
+    const mid = Math.ceil(logos.length / 2);
+    const rows = [logos.slice(0, mid), logos.slice(mid)].filter((r) => r.length);
+    const makeCards = (items) => items.map((c) => `
+      <div class="client-card">
+        <div class="client-card__img"><img src="${esc(c.logo)}" alt="${esc(c.name)}" decoding="async" /></div>
+        <span>${esc(c.name)}</span>
+      </div>`).join("");
+    cl.innerHTML = rows.map((row, idx) => {
+      const cards = makeCards(row);
+      return `<div class="marquee clients__marquee${idx % 2 ? " is-rev" : ""}">
+        <div class="marquee__track">
+          <div class="clients__group">${cards}</div>
+          <div class="clients__group" aria-hidden="true">${cards}</div>
+        </div>
+      </div>`;
+    }).join("");
   }
 
   /* ---------------- Reviews ---------------- */
@@ -336,8 +484,9 @@
   /* ---------------- Pricing calculator ---------------- */
   const pc = $("#pricing");
   if (pc) {
-    const PR = window.PRICING; const names = Object.keys(PR.plans); let curP = names[0];
-    let qty = 100000;
+    const PR = window.PRICING; const names = Object.keys(PR.plans); let curP = names[0], curSub = 0;
+    const MIN_QTY = 100000;
+    let qty = MIN_QTY;
     const fmt = (n) => {
       const r = Math.round(n * 1000) / 1000;
       if (Math.abs(r - Math.round(r)) < 1e-6) return "₹" + Math.round(r).toLocaleString("en-IN");
@@ -345,30 +494,42 @@
       return "₹" + r.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: dec });
     };
     const PRESETS = [
-      [10000, "10,000"], [25000, "25,000"], [50000, "50,000"],
-      [100000, "1 Lakh"], [200000, "2 Lakh"], [500000, "5 Lakh"], [1000000, "10 Lakh"],
+      [100000, "1 Lakh"], [200000, "2 Lakh"], [300000, "3 Lakh"],
+      [500000, "5 Lakh"], [1000000, "10 Lakh"],
     ];
     $("#ptabs").innerHTML = names.map((n, i) => `<button class="seg__b ${i ? "" : "is-active"}" data-p="${esc(n)}">${esc(n)}</button>`).join("");
     $("#ppresets").innerHTML = PRESETS.map(([v, lbl]) => `<button type="button" class="chip" data-q="${v}">${lbl}</button>`).join("");
-    const range = $("#pqty"), numIn = $("#pnum"), out = (id) => $("#" + id);
+    const range = $("#pqty"), numIn = $("#pnum"), subEl = $("#psub"), out = (id) => $("#" + id);
 
-    const getInfo = () => {
-      const t = PR.plans[curP][0];
+    const getInfo = (idx = curSub) => {
+      const list = PR.plans[curP];
+      const t = list[idx] || list[0];
       const paise = t.perMsg ? t.paise : Math.round((t.price / t.qty) * 100);
       const rateRs = paise / 100;
       const unit = /Voice/.test(curP) ? "calls" : "messages";
       const unitOne = /Voice/.test(curP) ? "call" : "message";
       const rateLabel = paise >= 100 ? `${fmt(rateRs)} / ${unitOne}` : `${paise} paise / ${unitOne}`;
-      return { perMsg: !!t.perMsg, paise, rateRs, rateLabel, unit, unitOne };
+      return { key: t.key || "", label: t.label || "", multi: list.length > 1, perMsg: !!t.perMsg, paise, rateRs, rateLabel, unit, unitOne };
+    };
+
+    const renderSub = () => {
+      if (!subEl) return;
+      const list = PR.plans[curP];
+      if (list.length <= 1) { subEl.hidden = true; subEl.innerHTML = ""; return; }
+      subEl.hidden = false;
+      subEl.innerHTML = `<span class="calc__sublbl">Message Type:</span><div class="chips">${list.map((v, i) => {
+        const rateTxt = v.paise >= 100 ? fmt(v.paise / 100) : `${v.paise} paise`;
+        return `<button type="button" class="chip ${i === curSub ? "is-active" : ""}" data-sub="${i}">${esc(v.label)} · ${rateTxt}/msg</button>`;
+      }).join("")}</div>`;
     };
 
     const calc = (syncInput = true) => {
-      const info = getInfo();
-      const q = Math.max(1, Math.round(Number(qty) || 100000));
+      const info = getInfo(curSub);
+      const q = Math.max(MIN_QTY, Math.round(Number(qty) || MIN_QTY));
       const base = q * info.rateRs;
       const gst = base * PR.gst / 100;
       const total = base + gst;
-      const min = +range.min || 1000, max = +range.max || 500000;
+      const min = +range.min || MIN_QTY, max = +range.max || 1000000;
       const clamped = Math.min(max, Math.max(min, q));
       const pct = ((clamped - min) / (max - min)) * 100;
 
@@ -385,60 +546,102 @@
       range.style.setProperty("--p", pct.toFixed(1) + "%");
       if (syncInput && numIn) numIn.value = q;
       $$("#ppresets .chip").forEach((c) => c.classList.toggle("is-active", +c.dataset.q === q));
-      out("pbuy").href = wa(`Hi SMS Wala, I want to buy ${q.toLocaleString("en-IN")} ${curP} at ${fmt(base)} + ${PR.gst}% GST (Total ${fmt(total)}).`);
+      const planDesc = info.multi ? `${curP} (${info.label})` : curP;
+      out("pbuy").href = wa(`Hi SMS Wala, I want to buy ${q.toLocaleString("en-IN")} ${planDesc} at ${fmt(base)} + ${PR.gst}% GST (Total ${fmt(total)}).`);
+    };
+
+    const cardFeatures = (info) => {
+      if (/Business Whatsapp/i.test(curP)) return `<li>${icon("check")} Official Meta API</li><li>${icon("check")} Utility &amp; Marketing both (50p)</li><li>${icon("check")} Templates &amp; catalogs</li><li>${icon("check")} Green tick eligible</li>`;
+      if (info.key === "utility") return `<li>${icon("check")} Official WhatsApp Business API</li><li>${icon("check")} Utility alerts, OTPs &amp; updates</li><li>${icon("check")} 25 paise / message + GST</li><li>${icon("check")} Green tick &amp; webhook ready</li>`;
+      if (info.key === "marketing") return `<li>${icon("check")} Official WhatsApp Business API</li><li>${icon("check")} Marketing offers &amp; catalogs</li><li>${icon("check")} ₹1 / message + GST</li><li>${icon("check")} Click-to-WA ads &amp; analytics</li>`;
+      if (/Voice/.test(curP)) return `<li>${icon("check")} Any language TTS</li><li>${icon("check")} Press 1 leads</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} IVR compatible</li>`;
+      if (/RCS/.test(curP)) return `<li>${icon("check")} Rich media &amp; buttons</li><li>${icon("check")} Verified brand</li><li>${icon("check")} No app download</li><li>${icon("check")} Delivery reports</li>`;
+      if (/WhatsApp/.test(curP)) return `<li>${icon("check")} Media &amp; buttons</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} Easy panel</li><li>${icon("check")} Lifetime validity</li>`;
+      if (/OTP/.test(curP)) return `<li>${icon("check")} DND numbers allowed</li><li>${icon("check")} 24/7 delivery</li><li>${icon("check")} Sub-second latency</li><li>${icon("check")} Delivery reports</li>`;
+      if (/Trans/.test(curP)) return `<li>${icon("check")} DND numbers allowed</li><li>${icon("check")} 24/7 delivery</li><li>${icon("check")} Free setup &amp; panel</li><li>${icon("check")} Delivery reports</li>`;
+      return `<li>${icon("check")} Free setup &amp; panel</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} Free DND scrubbing</li><li>${icon("check")} Lifetime validity</li>`;
     };
 
     const cards = () => {
-      const info = getInfo();
-      let features;
-      if (info.perMsg) features = `<li>${icon("check")} Official Meta API</li><li>${icon("check")} Green tick eligible</li><li>${icon("check")} Templates &amp; catalogs</li><li>${icon("check")} Real-time analytics</li>`;
-      else if (/Voice/.test(curP)) features = `<li>${icon("check")} Any language TTS</li><li>${icon("check")} Press 1 leads</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} IVR compatible</li>`;
-      else if (/RCS/.test(curP)) features = `<li>${icon("check")} Rich media &amp; buttons</li><li>${icon("check")} Verified brand</li><li>${icon("check")} No app download</li><li>${icon("check")} Delivery reports</li>`;
-      else if (/WhatsApp/.test(curP)) features = `<li>${icon("check")} Media &amp; buttons</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} Easy panel</li><li>${icon("check")} Lifetime validity</li>`;
-      else if (/OTP/.test(curP)) features = `<li>${icon("check")} DND numbers allowed</li><li>${icon("check")} 24/7 delivery</li><li>${icon("check")} Sub-second latency</li><li>${icon("check")} Delivery reports</li>`;
-      else if (/Trans/.test(curP)) features = `<li>${icon("check")} DND numbers allowed</li><li>${icon("check")} 24/7 delivery</li><li>${icon("check")} Free setup &amp; panel</li><li>${icon("check")} Delivery reports</li>`;
-      else features = `<li>${icon("check")} Free setup &amp; panel</li><li>${icon("check")} Delivery reports</li><li>${icon("check")} Free DND scrubbing</li><li>${icon("check")} Lifetime validity</li>`;
+      const list = PR.plans[curP];
+      const tiers = [
+        { q: 100000, badge: "1 Lakh Pack", hot: true },
+        { q: 200000, badge: "2 Lakh Pack" },
+        { q: 500000, badge: "5 Lakh Pack" },
+        { q: 1000000, badge: "10 Lakh Pack" },
+      ];
+      const renderGrid = (info) => {
+        const features = cardFeatures(info);
+        const planTitle = info.multi ? `${curP} · ${info.label}` : curP;
+        return `<div class="plans">${tiers.map((t) => {
+          const base = t.q * info.rateRs;
+          const gst = base * PR.gst / 100;
+          const total = base + gst;
+          const title = `${t.q.toLocaleString("en-IN")} <span>${info.unit}</span>`;
+          return `<div class="plan${t.hot ? " plan--hot" : ""} reveal is-in"><span class="plan__badge">${t.badge}</span>
+            <small>${esc(planTitle)}</small><h3>${title}</h3>
+            <div class="plan__price">${fmt(base)}<small> + ${PR.gst}% GST</small></div>
+            <div class="plan__rate">${info.rateLabel} · Total ${fmt(total)}</div>
+            <ul>${features}</ul>
+            <a class="btn ${t.hot ? "btn--primary" : "btn--ghost"} btn--block" target="_blank" rel="noopener" href="${wa(`Hi SMS Wala, I want ${t.q.toLocaleString("en-IN")} ${planTitle} at ${fmt(base)} + ${PR.gst}% GST (Total ${fmt(total)}).`)}">Buy now</a></div>`;
+        }).join("")}</div>`;
+      };
 
-      const tiers = info.perMsg
-        ? [{ q: 1, badge: "Per Message" }, { q: 10000, badge: "Starter" }, { q: 100000, badge: "1 Lakh Pack", hot: true }, { q: 500000, badge: "Bulk Pack" }]
-        : [{ q: 25000, badge: "Starter" }, { q: 50000, badge: "Growth" }, { q: 100000, badge: "1 Lakh Pack", hot: true }, { q: 500000, badge: "5 Lakh Pack" }];
-
-      $("#pcards").innerHTML = tiers.map((t) => {
-        const base = t.q * info.rateRs;
-        const gst = base * PR.gst / 100;
-        const total = base + gst;
-        const title = t.q === 1 ? `Per ${info.unitOne === "call" ? "Call" : "Message"}` : `${t.q.toLocaleString("en-IN")} <span>${info.unit}</span>`;
-        return `<div class="plan${t.hot ? " plan--hot" : ""} reveal is-in"><span class="plan__badge">${t.badge}</span>
-          <small>${esc(curP)}</small><h3>${title}</h3>
-          <div class="plan__price">${fmt(base)}<small> + ${PR.gst}% GST</small></div>
-          <div class="plan__rate">${info.rateLabel} · Total ${fmt(total)}</div>
-          <ul>${features}</ul>
-          <a class="btn ${t.hot ? "btn--primary" : "btn--ghost"} btn--block" target="_blank" rel="noopener" href="${wa(`Hi SMS Wala, I want ${t.q.toLocaleString("en-IN")} ${curP} at ${fmt(base)} + ${PR.gst}% GST (Total ${fmt(total)}).`)}">Buy now</a></div>`;
-      }).join("");
+      if (list.length > 1) {
+        const order = [curSub, ...list.map((_, i) => i).filter((i) => i !== curSub)];
+        $("#pcards").innerHTML = order.map((i, pos) => {
+          const info = getInfo(i);
+          return `<div class="plans-grp${pos === 0 ? " is-selected" : ""}"><div class="plans-grp__h"><h3>${esc(info.label)}</h3><span>${esc(info.rateLabel)} + ${PR.gst}% GST</span></div>${renderGrid(info)}</div>`;
+        }).join("");
+      } else {
+        $("#pcards").innerHTML = renderGrid(getInfo(0));
+      }
     };
 
-    range?.addEventListener("input", () => { qty = +range.value; calc(true); });
+    range?.addEventListener("input", () => { qty = Math.max(MIN_QTY, +range.value); calc(true); });
     numIn?.addEventListener("input", () => {
       const val = parseInt(numIn.value, 10);
-      if (!Number.isFinite(val) || val < 1) return;
-      qty = Math.min(10000000, val);
+      if (!Number.isFinite(val)) return;
+      qty = Math.min(10000000, Math.max(MIN_QTY, val));
       calc(false);
     });
     numIn?.addEventListener("blur", () => {
-      if (!numIn.value || +numIn.value < 1) qty = 1;
+      const val = parseInt(numIn.value, 10);
+      qty = Number.isFinite(val) ? Math.min(10000000, Math.max(MIN_QTY, val)) : MIN_QTY;
       calc(true);
     });
     $("#ppresets")?.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
       qty = +b.dataset.q; calc(true);
     });
-    $("#ptabs").addEventListener("click", (e) => {
+    subEl?.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
-      curP = b.dataset.p;
-      $$("#ptabs button").forEach((x) => x.classList.toggle("is-active", x === b));
+      curSub = +b.dataset.sub || 0;
+      $$("button", subEl).forEach((x) => x.classList.toggle("is-active", x === b));
       cards(); calc(true);
     });
-    cards(); calc(true);
+    $("#ptabs").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      curP = b.dataset.p; curSub = 0;
+      $$("#ptabs button").forEach((x) => x.classList.toggle("is-active", x === b));
+      renderSub(); cards(); calc(true);
+    });
+    renderSub(); cards(); calc(true);
+  }
+
+  /* ---------------- DLT Pricing cards ---------------- */
+  const dlt = $("#dltPlans");
+  if (dlt && Array.isArray(window.DLT_PRICING)) {
+    dlt.innerHTML = window.DLT_PRICING.map((p) => `
+      <div class="plan${p.hot ? " plan--hot" : ""} reveal">
+        ${p.badge ? `<span class="plan__badge">${esc(p.badge)}</span>` : ""}
+        <small>${esc(p.kicker)}</small>
+        <h3>${p.title}</h3>
+        <div class="plan__price">₹${Number(p.price).toLocaleString("en-IN")}<small> Incl. GST</small></div>
+        <div class="plan__rate">${esc(p.validity)}</div>
+        <ul>${p.features.map((f) => `<li>${icon("check")} ${esc(f)}</li>`).join("")}</ul>
+        <a class="btn ${p.hot ? "btn--primary" : "btn--ghost"} btn--block" target="_blank" rel="noopener" href="${wa(`Hi SMS Wala, I want ${p.name} at ₹${Number(p.price).toLocaleString("en-IN")} (Incl. GST).`)}">Buy Now</a>
+      </div>`).join("");
   }
 
   /* ---------------- Reveal + counters ---------------- */
@@ -456,11 +659,8 @@
   bind(); startObservers();
   window.SW = { wa, tel, esc, icon, rebind: bind };
 
-  /* ---------------- Enquiry Popup (shows after 12 seconds) ---------------- */
+  /* ---------------- Enquiry Popup (shows after 12 seconds or via Get a Quote) ---------------- */
   (function initEnquiryPopup() {
-    // Don't show if already dismissed in this session
-    if (sessionStorage.getItem("sw_eq_closed")) return;
-
     const overlay = document.createElement("div");
     overlay.className = "enquiry-overlay";
     overlay.id = "enquiryOverlay";
@@ -494,7 +694,8 @@
                 <option>Bulk SMS</option>
                 <option>Promotional SMS</option>
                 <option>Transactional SMS</option>
-                <option>Meta WhatsApp Business</option>
+                <option>Business Whatsapp (Meta)</option>
+                <option>WhatsApp Business API</option>
                 <option>RCS Messaging</option>
                 <option>Voice Call & IVR</option>
                 <option>DLT Support</option>
@@ -517,11 +718,41 @@
 
     document.body.appendChild(overlay);
 
-    const openPopup = () => { overlay.classList.add("is-open"); document.body.classList.add("no-scroll"); };
+    const openPopup = () => {
+      const sheet = $("#menuSheet");
+      if (sheet?.classList.contains("is-open")) closeSheet(sheet);
+      overlay.classList.add("is-open");
+      document.body.classList.add("no-scroll");
+    };
     const closePopup = () => { overlay.classList.remove("is-open"); document.body.classList.remove("no-scroll"); sessionStorage.setItem("sw_eq_closed", "1"); };
+    window.SW_QUOTE = openPopup;
 
-    // Show after 12 seconds
-    setTimeout(openPopup, 12000);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".js-quote")) { e.preventDefault(); openPopup(); }
+      const cp = e.target.closest(".js-copy");
+      if (cp) {
+        const txt = cp.dataset.copy || "";
+        if (!cp.dataset.orig) cp.dataset.orig = cp.textContent.trim();
+        const done = () => {
+          cp.textContent = "Copied!";
+          cp.classList.add("is-copied");
+          clearTimeout(cp._cpTimer);
+          cp._cpTimer = setTimeout(() => {
+            cp.textContent = cp.dataset.orig || "Copy";
+            cp.classList.remove("is-copied");
+          }, 1800);
+        };
+        const fallbackCopy = () => {
+          const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed;opacity:0";
+          document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch { } ta.remove();
+        };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(fallbackCopy);
+        else fallbackCopy();
+      }
+    });
+
+    // Show automatically after 12 seconds if not dismissed in this session
+    if (!sessionStorage.getItem("sw_eq_closed")) setTimeout(openPopup, 12000);
 
     // Close handlers
     overlay.addEventListener("click", (e) => {

@@ -134,7 +134,7 @@
       cards: [["🏦", "Pre-approved loan of ₹5,00,000", "Instant approval · Low interest from 10.5%", "#16A34A"]],
       chips: ["Check offer", "Talk to agent", "Not now"] },
   };
-  const RCS_REPLY = { "Shop now": "🛍️ Opening the store… Use code RCS10 for an extra 10% off!", "Call store": "📞 Calling our store at +91 97515 97514", "Store location": "📍 SCO 1959, Rajpura, Punjab. Open 10 AM to 8 PM.", "Register": "✅ You're registered! Your entry pass has been sent.", "Add to calendar": "📅 Added to your calendar for Sat, 14 Dec.", "Get directions": "🗺️ Opening maps to the venue…", "Check offer": "💳 Your offer is ready. Complete KYC in 2 minutes.", "Talk to agent": "👩‍💼 An agent will call you in 5 minutes.", "Not now": "👍 No problem. We'll keep this offer for 7 days." };
+  const RCS_REPLY = { "Shop now": "🛍️ Opening the store… Use code RCS10 for an extra 10% off!", "Call store": "📞 Calling our store at +91 97515 97514", "Store location": "📍 SCO 1959, Rajpura, Patiala (Pb.) - 140401. Open 10 AM to 8 PM.", "Register": "✅ You're registered! Your entry pass has been sent.", "Add to calendar": "📅 Added to your calendar for Sat, 14 Dec.", "Get directions": "🗺️ Opening maps to the venue…", "Check offer": "💳 Your offer is ready. Complete KYC in 2 minutes.", "Talk to agent": "👩‍💼 An agent will call you in 5 minutes.", "Not now": "👍 No problem. We'll keep this offer for 7 days." };
   const rcs = {
     name: "RCS", icon: "rcs", color: "#7C3AED",
     controls: (p) => `

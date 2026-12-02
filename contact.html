@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Contact | SMS Wala, Rajpura</title>
-  <meta name="description" content="Contact SMS Wala: Sales 97515-97514, Support 88013-88012, office@smswala.in. SCO 1959, Rajpura, Punjab." />
+  <meta name="description" content="Contact SMS Wala: Sales 97515-97514, Support 88013-88012, office@smswala.in. SCO 1959, Rajpura, Patiala (Pb.) - 140401." />
   <meta name="theme-color" content="var(--brand)" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta property="og:title" content="Contact | SMS Wala, Rajpura" />
-  <meta property="og:description" content="Contact SMS Wala: Sales 97515-97514, Support 88013-88012, office@smswala.in. SCO 1959, Rajpura, Punjab." />
+  <meta property="og:description" content="Contact SMS Wala: Sales 97515-97514, Support 88013-88012, office@smswala.in. SCO 1959, Rajpura, Patiala (Pb.) - 140401." />
   <meta property="og:image" content="assets/logo.png" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -36,20 +36,87 @@
  <form class="form reveal" id="contactForm"><h3>Request a free quote</h3>
   <div class="ctl ctl--row"><div><label>Your name</label><input class="in" name="name" required /></div><div><label>Mobile number</label><input class="in" name="phone" type="tel" required pattern="[0-9+ ]{10,15}" /></div></div>
   <div class="ctl"><label>Email</label><input class="in" name="email" type="email" /></div>
-  <div class="ctl"><label>Service you need</label><select class="in" name="service" required><option>Transactional SMS</option><option>Promotional SMS</option><option>RCS Messaging</option><option>Meta WhatsApp Business</option><option>Virtual WhatsApp Marketing</option><option>Voice Call / IVR</option><option>Toll-Free / Missed Call</option><option>DLT Support</option><option>Not sure, help me choose</option></select></div>
+  <div class="ctl"><label>Service you need</label><select class="in" name="service" required><option>Transactional SMS</option><option>Promotional SMS</option><option>RCS Messaging</option><option>Business Whatsapp (Meta)</option><option>WhatsApp Business API</option><option>Virtual WhatsApp Marketing</option><option>Voice Call / IVR</option><option>Toll-Free / Missed Call</option><option>DLT Support</option><option>Not sure, help me choose</option></select></div>
   <div class="ctl"><label>Message <small>optional</small></label><textarea class="in" name="msg" rows="3" maxlength="180"></textarea></div>
   <label style="display:flex;gap:10px;font-size:.84rem;color:var(--muted);margin-bottom:16px"><input type="checkbox" required style="accent-color:var(--brand)" /> I authorise SMS Wala to contact me via SMS, RCS, WhatsApp or call.</label>
   <button class="btn btn--primary btn--lg btn--block" type="submit"><span data-icon="whatsapp"></span> Send on WhatsApp</button>
   <p class="form__note">Opens WhatsApp with your details filled in.</p></form>
 </div></section>
-<section class="section" id="pay" style="padding-bottom:150px"><div class="container">
- <div class="head reveal"><span class="eyebrow">Payment</span><h2>Pay online</h2><p>Recharge your account instantly. Ask our team for the account details and your invoice.</p></div>
- <div class="pay">
-  <div class="pay__card reveal" style="--c:#16A34A">
-   <span class="svc__ic"><span data-icon="wallet"></span></span>
-   <div><h3>Pay via QR Code</h3><p>Scan the QR code below to pay via UPI, Credit Card, Debit Card or Net Banking.</p></div>
-   <div class="pay__qr"><img src="assets/QR.jpg" alt="SMS Wala Payment QR Code" /></div>
+<section class="section pay-sec" id="pay" style="padding-bottom:150px"><div class="container">
+ <div class="head reveal">
+  <span class="eyebrow">Payment</span>
+  <h2>Pay <span class="grad">online</span></h2>
+  <p>Recharge your SMS Wala wallet directly via Bank Transfer (NEFT / RTGS / IMPS) or Kotak UPI QR Code with zero surcharge.</p>
+  <div class="pay-badges">
+   <span><i data-icon="shield"></i> Verified Merchant Account</span>
+   <span><i data-icon="bolt"></i> Same-Day Credit Activation</span>
+   <span><i data-icon="check"></i> 18% GST Tax Invoice</span>
   </div>
+ </div>
+ <div class="pay">
+  <div class="pay__card pay__card--bank reveal">
+   <div class="pay__card-top">
+    <div class="pay__titlewrap">
+     <span class="pay__ic"><span data-icon="wallet"></span></span>
+     <div><h3>Bank Transfer</h3><small>NEFT · RTGS · IMPS</small></div>
+    </div>
+    <span class="pay__tag">Current Account</span>
+   </div>
+   <div class="bank-pass">
+    <div class="bank-pass__top">
+     <span class="bank-pass__bank">Kotak Mahindra Bank</span>
+     <span class="bank-pass__badge">VERIFIED</span>
+    </div>
+    <div class="bank-pass__holder">SMSWALA INDIA</div>
+    <div class="bank-pass__meta">
+     <div><span>Account No.</span><b class="bank__mono">9050323664</b></div>
+     <div><span>IFSC Code</span><b class="bank__mono">KKBK0000284</b></div>
+    </div>
+   </div>
+   <div class="bank__list">
+    <div class="bank__row"><span>Account Name</span><div><b>SMSWALA INDIA</b><button type="button" class="bank__copy js-copy" data-copy="SMSWALA INDIA" aria-label="Copy account name">Copy</button></div></div>
+    <div class="bank__row"><span>Account No.</span><div><b class="bank__mono">9050323664</b><button type="button" class="bank__copy js-copy" data-copy="9050323664" aria-label="Copy account number">Copy</button></div></div>
+    <div class="bank__row"><span>IFSC Code</span><div><b class="bank__mono">KKBK0000284</b><button type="button" class="bank__copy js-copy" data-copy="KKBK0000284" aria-label="Copy IFSC code">Copy</button></div></div>
+    <div class="bank__row"><span>Bank &amp; Branch</span><div><b>Kotak Mahindra Bank, RAJPURA</b><button type="button" class="bank__copy js-copy" data-copy="Kotak Mahindra Bank, RAJPURA" aria-label="Copy bank branch">Copy</button></div></div>
+   </div>
+   <div class="pay__actions">
+    <button type="button" class="btn btn--ghost js-copy" data-copy="Account Name: SMSWALA INDIA&#10;Account No: 9050323664&#10;IFSC Code: KKBK0000284&#10;Bank: Kotak Mahindra Bank, RAJPURA">Copy All Details</button>
+    <a class="btn btn--primary js-wa"><span data-icon="whatsapp"></span> Send Receipt</a>
+   </div>
+  </div>
+  <div class="pay__card pay__card--qr reveal">
+   <div class="pay__card-top">
+    <div class="pay__titlewrap">
+     <span class="pay__ic pay__ic--green"><span data-icon="bolt"></span></span>
+     <div><h3>Scan &amp; Pay via UPI</h3><small>Instant · 24/7 Settlement</small></div>
+    </div>
+    <span class="pay__tag pay__tag--green">0% Fee</span>
+   </div>
+   <div class="pay__qr-stage">
+    <div class="pay__qr-frame">
+     <img src="assets/QR.jpg" alt="SMSWALA INDIA Kotak UPI Payment QR Code" />
+    </div>
+   </div>
+   <div class="pay__upi-box">
+    <div class="pay__upi-meta">
+     <small>Official UPI ID (Kotak BharatQR)</small>
+     <b class="bank__mono">0790284A0303081.bqr@kotak</b>
+    </div>
+    <button type="button" class="bank__copy js-copy" data-copy="0790284A0303081.bqr@kotak" aria-label="Copy UPI ID">Copy</button>
+   </div>
+   <div class="pay__apps">
+    <span>Google Pay</span><span>PhonePe</span><span>Paytm</span><span>BHIM UPI</span><span>Any UPI App</span>
+   </div>
+   <div class="pay__actions">
+    <a class="btn btn--ghost" href="upi://pay?pa=0790284A0303081.bqr@kotak&amp;pn=SMSWALA%20INDIA&amp;cu=INR"><span data-icon="bolt"></span> Open UPI App</a>
+    <a class="btn btn--wa js-wa"><span data-icon="whatsapp"></span> Share Screenshot</a>
+   </div>
+  </div>
+ </div>
+ <div class="pay-flow reveal">
+  <div class="pay-flow__item"><span class="pay-flow__num">01</span><div><b>Pay Direct &amp; Securely</b><small>Transfer via NEFT/IMPS or scan the Kotak BharatQR code above.</small></div></div>
+  <div class="pay-flow__item"><span class="pay-flow__num">02</span><div><b>Share UTR / Screenshot</b><small>Send transaction proof on WhatsApp (<b class="js-sales"></b>) or <span class="js-email"></span>.</small></div></div>
+  <div class="pay-flow__item"><span class="pay-flow__num">03</span><div><b>Credits &amp; GST Invoice</b><small>Wallet credits added quickly along with your 18% GST invoice.</small></div></div>
  </div>
 </div></section>
 </main>

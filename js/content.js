@@ -63,29 +63,67 @@ window.PANELS = [
    -------------------------------------------------------------------------- */
 window.ANNOUNCEMENTS = [
   {
-    image: "assets/announcements/election-offer.svg",   // sample offer, edit or remove
-    tag: "Election season",
-    title: "Election campaign packs: up to 30% off",
-    text: "Bulk SMS, voice calls and WhatsApp for candidates and parties. Reach every voter in your area with ready templates and a dedicated manager.",
-    button: { label: "Get election pack", link: "contact.html" },
+    key: "election",
+    badge: "Election Campaign",
+    badgeIcon: "vote",
+    artImg: "assets/announcements/election-3d.png",
+    title: "Run a Smarter & More Effective <em>Election Campaign</em>",
+    text: "Reach every voter, build awareness, share your manifesto and drive higher engagement with our multi-channel election communication suite.",
+    suiteTitle: "Complete Election Campaign Suite",
+    channels: [
+      { icon: "sms", title: "Bulk SMS", sub: "High Reach & Immediate" },
+      { icon: "whatsapp", title: "Bulk WhatsApp", sub: "Rich Media & Updates" },
+      { icon: "rcs", title: "RCS Messaging", sub: "Branded, Rich & Interactive" },
+      { icon: "voice", title: "Voice Call (IVR)", sub: "Mass Outreach & Appeals" },
+      { icon: "headset", title: "Other Services", sub: "Missed Call, Short URL, Reports & More" },
+    ],
+    benefits: ["Wider Voter Reach", "Higher Engagement", "Customized Support"],
+    cta: {
+      label: "Get Election Campaign Pack",
+      waText: "Hi SMS Wala, I want the Election Campaign Pack (Bulk SMS, WhatsApp, RCS & Voice Call).",
+    },
   },
   {
-    image: "assets/announcements/festive-offer.svg",
-    tag: "Limited offer",
-    title: "Festive Bonus: 20% extra SMS credits",
-    text: "Recharge any promotional or transactional pack this month and get 20% extra credits, free.",
-    button: { label: "See pricing", link: "pricing.html" },
+    key: "admission",
+    badge: "Admission Campaign",
+    badgeIcon: "cap",
+    artImg: "assets/announcements/admission-3d.png",
+    title: "Boost Your <em>Admissions</em> with Targeted Outreach",
+    text: "Attract more students, promote your courses, share admission updates and keep applicants & parents informed with our multi-channel communication suite.",
+    suiteTitle: "Complete Admission Promotion Suite",
+    channels: [
+      { icon: "sms", title: "Bulk SMS", sub: "Admission alerts & reminders" },
+      { icon: "whatsapp", title: "Bulk WhatsApp", sub: "Brochures, forms & updates" },
+      { icon: "rcs", title: "RCS Messaging", sub: "Branded admission promotions" },
+      { icon: "bell", title: "Notification & Alerts", sub: "Application, fee & result updates" },
+      { icon: "headset", title: "Other Services", sub: "Missed call, IVR, short URL, reports & more" },
+    ],
+    benefits: ["Reach More Students", "Higher Enquiries", "Better Conversions"],
+    cta: {
+      label: "Get Admission Campaign Pack",
+      waText: "Hi SMS Wala, I want the Admission Campaign Pack for my school/college/university.",
+    },
   },
   {
-    image: "assets/announcements/rcs-launch.svg",
-    tag: "New",
-    title: "RCS Messaging is live",
-    text: "Send rich, branded messages with images, carousels and buttons straight to the SMS inbox.",
-    button: { label: "Try the RCS demo", link: "rcs-messaging.html" },
-  },
-  {
-    image: "assets/announcements/dlt-banner.svg",   // image-only example
-    link: "dlt-priority-support.html",
+    key: "business",
+    badge: "Festive & Growth Pack",
+    badgeIcon: "rocket",
+    artImg: "assets/announcements/business-3d.png",
+    title: "Supercharge Your <em>Sales &amp; Growth</em> Campaigns",
+    text: "Launch seasonal offers, OTP alerts, DLT-ready campaigns and automated WhatsApp funnels with 20% bonus credits on qualifying packs.",
+    suiteTitle: "Complete Business Messaging Suite",
+    channels: [
+      { icon: "otp", title: "Transactional SMS", sub: "24/7 OTPs & Instant Alerts" },
+      { icon: "whatsapp", title: "Business Whatsapp", sub: "Catalogs & Flows (50p + GST)" },
+      { icon: "api", title: "WhatsApp API", sub: "25p Utility & ₹1 Marketing" },
+      { icon: "bolt", title: "SMPP Gateway", sub: "High-TPS Bulk Termination" },
+      { icon: "shield", title: "DLT Support", sub: "Entity, Headers & Templates" },
+    ],
+    benefits: ["20% Extra Credits", "Direct Operator Routes", "Same-Day Go-Live"],
+    cta: {
+      label: "Get Business Campaign Pack",
+      waText: "Hi SMS Wala, I'd like details on the Business Campaign Pack & festive extra credits.",
+    },
   },
 ];
 

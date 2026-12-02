@@ -44,6 +44,10 @@
     rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     chevRight: '<path d="m9 18 6-6-6-6"/>',
+    vote: '<rect x="3" y="10" width="18" height="11" rx="2"/><path d="M8 10V5l4-2 4 2v5"/><path d="m9.5 15.5 1.8 1.8 3.2-3.3"/>',
+    cap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
     fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
     ig: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
     li: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
@@ -56,6 +60,7 @@
   const services = [
     ["transactional-sms.html", "Transactional SMS", "OTPs & alerts, 24/7", "otp", "var(--brand)"],
     ["promotional-sms.html", "Promotional SMS", "Offers to lakhs at once", "megaphone", "var(--brand-2)"],
+    ["smpp-provider.html", "SMPP Provider (Bulk SMS)", "High-TPS gateway v3.4", "bolt", "#DC2626"],
     ["rcs-messaging.html", "RCS Messaging", "Rich, branded messages", "rcs", "#7C3AED"],
     ["whatsapp.html", "Business Whatsapp (Meta)", "Utility & Marketing · 50p", "whatsapp", "#16A34A"],
     ["whatsapp-business-api.html", "WhatsApp Business API", "25p Utility · ₹1 Marketing", "api", "#0F766E"],
@@ -97,7 +102,7 @@
       <div class="dd"><a href="services.html" class="${isSvc ? "is-active" : ""}">Services ${icon("chev")}</a>
         <div class="dd__menu dd__menu--wide">
           ${services.map((s) => `<a href="${s[0]}" class="dd__item" style="--c:${s[4]}"><i>${icon(s[3])}</i><span><b>${s[1]}</b><small>${s[2]}</small></span></a>`).join("")}
-          <a href="services.html" class="dd__all">See all 12 services ${icon("arrow")}</a>
+          <a href="services.html" class="dd__all">See all 13 services ${icon("arrow")}</a>
         </div></div>
       <div class="dd"><a href="client-area.html" class="${cur === "client-area.html" ? "is-active" : ""}">Client Area ${icon("chev")}</a>
         <div class="dd__menu">
@@ -178,18 +183,16 @@
         <div class="social">
           <a class="js-fb" aria-label="Facebook">${icon("fb")}</a>
           <a class="js-ig" aria-label="Instagram">${icon("ig")}</a>
-          <a class="js-li" href="contact.html" aria-label="LinkedIn">${icon("li")}</a>
-          <a class="js-yt" href="index.html#studio" aria-label="YouTube">${icon("yt")}</a>
           <a class="js-wa" aria-label="WhatsApp">${icon("whatsapp")}</a>
         </div>
       </div>
       <div class="footer__col footer__col--svc">
         <h4>${icon("layers")} Our Services</h4>
-        ${services.map((s) => `<a href="${s[0]}" class="footer__link"><i class="footer__lic">${icon(s[3])}</i><span>${s[1]}</span><i class="footer__chev">${icon("chevRight")}</i></a>`).join("")}
+        ${services.map((s) => `<a href="${s[0]}" class="footer__link"><i class="footer__lic">${icon(s[3])}</i><span>${s[1]}</span></a>`).join("")}
       </div>
       <div class="footer__col">
         <h4>${icon("link")} Quick Links</h4>
-        ${[["about.html", "About Us"], ["pricing.html", "Pricing"], ["client-area.html", "Client Area"], ["contact.html", "Contact"], ["contact.html#pay", "Payment"]].map(([h, lbl]) => `<a href="${h}" class="footer__link"><span>${lbl}</span><i class="footer__chev">${icon("chevRight")}</i></a>`).join("")}
+        ${[["about.html", "About Us"], ["pricing.html", "Pricing"], ["client-area.html", "Client Area"], ["contact.html", "Contact"], ["contact.html#pay", "Payment"]].map(([h, lbl]) => `<a href="${h}" class="footer__link"><span>${lbl}</span></a>`).join("")}
       </div>
       <div class="footer__col footer__reach">
         <h4>${icon("pin")} Reach Us</h4>
@@ -286,6 +289,38 @@
     const ann = window.ANNOUNCEMENTS || [];
     if (!ann.length) $("#offers")?.remove();
     track.innerHTML = ann.map((a) => {
+      if (a.channels && Array.isArray(a.channels)) {
+        const waUrl = a.cta?.waText ? wa(a.cta.waText) : "contact.html";
+        const ctaAttrs = a.cta?.waText ? 'target="_blank" rel="noopener"' : "";
+        const ctaHtml = (cls) => a.cta ? `<a class="btn cmp-cta ${cls}" href="${esc(waUrl)}" ${ctaAttrs}>${esc(a.cta.label)} ${icon("arrow")}</a>` : "";
+        return `<div class="slide cmp-slide cmp-slide--${esc(a.key || "election")}">
+          <span class="cmp-corner cmp-corner--bl" aria-hidden="true"></span>
+          <span class="cmp-corner cmp-corner--tr" aria-hidden="true"></span>
+          <div class="cmp-copy">
+            ${a.badge ? `<span class="cmp-badge">${icon(a.badgeIcon || "bolt")}<span>${esc(a.badge)}</span></span>` : ""}
+            <h3>${a.title || ""}</h3>
+            <p>${esc(a.text || "")}</p>
+            ${ctaHtml("cmp-cta--desk")}
+          </div>
+          <div class="cmp-art">
+            ${a.artImg ? `<img class="cmp-artimg" src="${esc(a.artImg)}" alt="${esc(a.badge || "Campaign 3D Visual")}" decoding="async" />` : ""}
+          </div>
+          <div class="cmp-suite">
+            ${a.suiteTitle ? `<div class="cmp-suite__hdr">${icon("layers")}<span>${esc(a.suiteTitle)}</span></div>` : ""}
+            <div class="cmp-grid">
+              ${a.channels.map((ch) => `<div class="cmp-item">
+                <i class="cmp-item__ic">${icon(ch.icon)}</i>
+                <b>${esc(ch.title)}</b>
+                <small>${esc(ch.sub)}</small>
+              </div>`).join("")}
+            </div>
+            <div class="cmp-foot">
+              <div class="cmp-checks">${(a.benefits || []).map((b) => `<span><i>${icon("check")}</i>${esc(b)}</span>`).join("")}</div>
+              ${ctaHtml("cmp-cta--mob")}
+            </div>
+          </div>
+        </div>`;
+      }
       const img = `<img src="${esc(a.image)}" alt="${esc(a.title || "Announcement")}" loading="lazy" />`;
       const bg = `<div class="slide__bg" style="background-image:url('${esc(a.image)}')"></div>`;
       if (!a.title && !a.text) return `<div class="slide slide--image">${bg}${a.link ? `<a class="slide__media" href="${esc(a.link)}">${img}</a>` : `<div class="slide__media">${img}</div>`}</div>`;
@@ -298,11 +333,23 @@
     const go = (i) => { i0 = (i + slides.length) % slides.length; track.scrollTo({ left: slides[i0].offsetLeft - track.offsetLeft, behavior: "smooth" }); mark(); };
     const mark = () => $$("button", dots).forEach((d, i) => d.classList.toggle("is-active", i === i0));
     track.addEventListener("scroll", () => { i0 = Math.round(track.scrollLeft / (slides[0]?.offsetWidth || 1)); mark(); }, { passive: true });
-    const restart = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => go(i0 + 1), 6000); };
+    const restart = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => go(i0 + 1), 6500); };
     $$("button", dots).forEach((d, i) => d.addEventListener("click", () => { go(i); restart(); }));
     $(".announce .prev")?.addEventListener("click", () => { go(i0 - 1); restart(); });
     $(".announce .next")?.addEventListener("click", () => { go(i0 + 1); restart(); });
     track.addEventListener("pointerenter", () => clearInterval(timer)); track.addEventListener("pointerleave", restart);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches) {
+      const box = $(".announce");
+      box?.addEventListener("pointermove", (e) => {
+        const s = slides[i0]; if (!s || !s.classList.contains("cmp-slide")) return;
+        const r = box.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        s.style.setProperty("--rx", (-py * 4).toFixed(2) + "deg");
+        s.style.setProperty("--ry", (px * 5).toFixed(2) + "deg");
+      }, { passive: true });
+      box?.addEventListener("pointerleave", () => slides.forEach((s) => { s.style.removeProperty("--rx"); s.style.removeProperty("--ry"); }));
+    }
     mark(); restart();
   }
 
@@ -692,6 +739,7 @@
                 <option>Bulk SMS</option>
                 <option>Promotional SMS</option>
                 <option>Transactional SMS</option>
+                <option>SMPP Provider (Bulk SMS)</option>
                 <option>Business Whatsapp (Meta)</option>
                 <option>WhatsApp Business API</option>
                 <option>RCS Messaging</option>

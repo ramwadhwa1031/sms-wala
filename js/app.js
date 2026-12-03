@@ -321,9 +321,13 @@
           </div>
         </div>`;
       }
-      const img = `<img src="${esc(a.image)}" alt="${esc(a.title || "Announcement")}" loading="lazy" />`;
+      const img = `<img src="${esc(a.image)}" alt="${esc(a.title || "Announcement banner")}" decoding="async" />`;
+      if (!a.text) {
+        const href = a.waText ? wa(a.waText) : a.link;
+        const attrs = a.waText ? 'target="_blank" rel="noopener"' : "";
+        return href ? `<a class="slide slide--banner" href="${esc(href)}" ${attrs}>${img}</a>` : `<div class="slide slide--banner">${img}</div>`;
+      }
       const bg = `<div class="slide__bg" style="background-image:url('${esc(a.image)}')"></div>`;
-      if (!a.title && !a.text) return `<div class="slide slide--image">${bg}${a.link ? `<a class="slide__media" href="${esc(a.link)}">${img}</a>` : `<div class="slide__media">${img}</div>`}</div>`;
       return `<div class="slide">${bg}<div class="slide__media">${img}</div><div class="slide__text">
         ${a.tag ? `<span class="slide__tag">${esc(a.tag)}</span>` : ""}${a.title ? `<h3>${esc(a.title)}</h3>` : ""}${a.text ? `<p>${esc(a.text)}</p>` : ""}
         ${a.button ? `<a class="btn btn--primary" href="${esc(a.button.link)}">${esc(a.button.label)}</a>` : ""}</div></div>`;
@@ -333,7 +337,7 @@
     const go = (i) => { i0 = (i + slides.length) % slides.length; track.scrollTo({ left: slides[i0].offsetLeft - track.offsetLeft, behavior: "smooth" }); mark(); };
     const mark = () => $$("button", dots).forEach((d, i) => d.classList.toggle("is-active", i === i0));
     track.addEventListener("scroll", () => { i0 = Math.round(track.scrollLeft / (slides[0]?.offsetWidth || 1)); mark(); }, { passive: true });
-    const restart = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => go(i0 + 1), 6500); };
+    const restart = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => go(i0 + 1), 5000); };
     $$("button", dots).forEach((d, i) => d.addEventListener("click", () => { go(i); restart(); }));
     $(".announce .prev")?.addEventListener("click", () => { go(i0 - 1); restart(); });
     $(".announce .next")?.addEventListener("click", () => { go(i0 + 1); restart(); });
@@ -341,7 +345,7 @@
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches) {
       const box = $(".announce");
       box?.addEventListener("pointermove", (e) => {
-        const s = slides[i0]; if (!s || !s.classList.contains("cmp-slide")) return;
+        const s = slides[i0]; if (!s || !(s.classList.contains("cmp-slide") || s.classList.contains("slide--banner"))) return;
         const r = box.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;

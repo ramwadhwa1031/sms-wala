@@ -2354,6 +2354,14 @@ select.in {
   gap: 20px;
 }
 
+.svc-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.svc-grid + .svc-grid {
+  margin-top: 20px;
+}
+
 .svc {
   --c: var(--brand);
   position: relative;
@@ -5704,7 +5712,8 @@ a.footer__ritem:hover {
     font-size: .74rem;
   }
 
-  .svc-grid {
+  .svc-grid,
+  .svc-grid--2 {
     grid-template-columns: 1fr;
     gap: 10px;
   }

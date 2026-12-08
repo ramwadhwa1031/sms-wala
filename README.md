@@ -8,13 +8,17 @@ A premium, multipage static website for SMS Wala. Plain HTML, CSS and JavaScript
 |---|---|
 | `index.html` | Home: hero, free test SMS, live simulator studio, services, announcements, reviews |
 | `about.html` | About us |
-| `services.html` | All 12 services |
+| `services.html` | All 15 services |
 | `transactional-sms.html` | Transactional SMS + live SMS simulator (OTP) |
 | `promotional-sms.html` | Promotional SMS + live SMS simulator (offer) |
+| `smpp-provider.html` | SMPP Provider (Bulk SMS) |
 | `rcs-messaging.html` | RCS + live RCS simulator |
 | `whatsapp.html` | WhatsApp + live WhatsApp simulator with chatbot replies |
+| `whatsapp-business-api.html` | Official WhatsApp Business API |
 | `voice-call.html` | Voice call, IVR, toll-free, missed call + live voice call simulator (speaks the message) |
 | `dlt-priority-support.html` | DLT support |
+| `website-development.html` | Website Development (E-Commerce Website, Custom Portals, App Development) |
+| `google-my-business.html` | Google My Business (Local SEO, Phone No. Live, Profile Setup, Postings) |
 | `pricing.html` | Pricing calculator and plans |
 | `client-area.html` | Login launcher for all panels |
 | `contact.html` | Contact, map, quote form, payment options |
@@ -43,9 +47,24 @@ It uses the same endpoint as your current WordPress site:
 
 **Important:** if you point `smswala.in` at GitHub Pages, WordPress at that address goes away and the test button stops working. Keep WordPress running on a subdomain (for example `wp.smswala.in`) and change `TEST_SMS.url` in `js/content.js` to `https://wp.smswala.in/wp-admin/admin-ajax.php`. Set `url: ""` to make the button ask for a test on WhatsApp instead.
 
+## Save leads to Google Sheets
+
+All Consultation Popup enquiries, Contact Page quote requests, and (optionally) Free Test SMS submissions are wired via `window.GOOGLE_SHEET` in `js/content.js` to save to your Google Sheet (`1rsjaoVD-QK06ZgM5FuikGeFN4oNF2zl3xyTFl8maDEw`).
+
+Because a static GitHub Pages website cannot write directly to a Google Sheet without a Google Apps Script web endpoint, complete this 1-minute one-time setup on the sheet:
+
+1. Open your Google Sheet → **Extensions → Apps Script**.
+2. Paste the contents of [`google-apps-script/Code.gs`](google-apps-script/Code.gs) and save.
+3. Click **Deploy → New deployment → Select type: Web app**:
+   - **Execute as**: `Me`
+   - **Who has access**: `Anyone`
+4. Copy the generated **Web app URL** (ending with `/exec`) and paste it into `window.GOOGLE_SHEET.webAppUrl` in `js/content.js`.
+
+Each submission appends a row with `Timestamp`, `Source`, `Name`, `Phone`, `Email`, `Service`, `Message`, and `Page` before opening WhatsApp.
+
 ## Deploy on GitHub Pages
 
-Upload only the website files. **Do not upload** `view-source_https___smswala.in.html` or `backup.zip`.
+Upload only the website files. **Do not upload** `view-source_https___smswala.in.html`, `backup.zip`, or `google-apps-script/`.
 
 1. Create a new repository on GitHub, e.g. `smswala-website`.
 2. Click **Add file → Upload files**, drag in everything listed above plus the `assets`, `css`, `js` folders, `manifest.webmanifest`, `404.html` and the empty `.nojekyll` file, then **Commit changes**.

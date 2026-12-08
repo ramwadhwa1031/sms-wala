@@ -37,6 +37,22 @@ window.TEST_SMS = {
 };
 
 /* --------------------------------------------------------------------------
+   GOOGLE SHEETS LEAD CAPTURE — saves enquiries & test SMS leads to your sheet
+   Sheet: https://docs.google.com/spreadsheets/d/1rsjaoVD-QK06ZgM5FuikGeFN4oNF2zl3xyTFl8maDEw/edit?usp=sharing
+   Setup (1 minute):
+   1. Open the sheet above -> Extensions -> Apps Script
+   2. Paste the code from google-apps-script/Code.gs and Save
+   3. Click Deploy -> New deployment -> Web app (Execute as: Me, Access: Anyone)
+   4. Paste the Web app URL (ends with /exec) into webAppUrl below.
+   -------------------------------------------------------------------------- */
+window.GOOGLE_SHEET = {
+  sheetId: "1rsjaoVD-QK06ZgM5FuikGeFN4oNF2zl3xyTFl8maDEw",
+  sheetUrl: "https://docs.google.com/spreadsheets/d/1rsjaoVD-QK06ZgM5FuikGeFN4oNF2zl3xyTFl8maDEw/edit?usp=sharing",
+  webAppUrl: "https://script.google.com/macros/s/AKfycbyisxb4jFYtnkK55PhwMqwwA5kBUzzNOBcM4d5L5V-UUuKRioqzGq1MgxDeRONkQWKx/exec",
+  logTestSms: true,    // Also save "Test our service, free" numbers to the sheet
+};
+
+/* --------------------------------------------------------------------------
    CLIENT AREA — your login panels
    icon: sms, whatsapp, rcs, voice, ivr, tollfree, missedcall, mail, wallet
    -------------------------------------------------------------------------- */

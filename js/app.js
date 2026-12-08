@@ -48,6 +48,12 @@
     cap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
     bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    laptop: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
+    cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.5L21 7H6"/>',
+    smartphone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>',
+    store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    post: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',
     fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
     ig: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
     li: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
@@ -66,6 +72,8 @@
     ["whatsapp-business-api.html", "WhatsApp Business API", "25p Utility · ₹1 Marketing", "api", "#0F766E"],
     ["voice-call.html", "Voice Call & IVR", "Voice, IVR, toll-free", "voice", "#F59E0B"],
     ["dlt-priority-support.html", "DLT Priority Support", "Registration done for you", "shield", "#2563EB"],
+    ["website-development.html", "Website Development", "E-Commerce, Portals & Apps", "laptop", "#0284C7"],
+    ["google-my-business.html", "Google My Business (GMB)", "Local SEO, Phone Live & Posts", "store", "#EA580C"],
   ];
   window.SW_SERVICES = services;
   const panels = window.PANELS || [];
@@ -102,7 +110,7 @@
       <div class="dd"><a href="services.html" class="${isSvc ? "is-active" : ""}">Services ${icon("chev")}</a>
         <div class="dd__menu dd__menu--wide">
           ${services.map((s) => `<a href="${s[0]}" class="dd__item" style="--c:${s[4]}"><i>${icon(s[3])}</i><span><b>${s[1]}</b><small>${s[2]}</small></span></a>`).join("")}
-          <a href="services.html" class="dd__all">See all 13 services ${icon("arrow")}</a>
+          <a href="services.html" class="dd__all">See all 15 services ${icon("arrow")}</a>
         </div></div>
       <div class="dd"><a href="client-area.html" class="${cur === "client-area.html" ? "is-active" : ""}">Client Area ${icon("chev")}</a>
         <div class="dd__menu">
@@ -491,15 +499,45 @@
     if (d.open) $$(".faq details").forEach((o) => o !== d && (o.open = false));
   }));
 
+  /* ---------------- Google Sheets lead capture ---------------- */
+  const saveToSheet = (data) => {
+    const GS = window.GOOGLE_SHEET || {};
+    const endpoint = (GS.webAppUrl || "").trim();
+    if (!endpoint) return false;
+    const payload = {
+      timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      source: data.source || "Website",
+      name: (data.name || "").trim(),
+      phone: (data.phone || "").trim(),
+      email: (data.email || "").trim(),
+      service: (data.service || "").trim(),
+      message: (data.message || "").trim(),
+      page: cur || "index.html",
+    };
+    try {
+      fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      }).catch(() => { });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  };
+
   /* ---------------- Test SMS ---------------- */
   $$(".testsms").forEach((form) => form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const T = window.TEST_SMS || {};
+    const T = window.TEST_SMS || {}, GS = window.GOOGLE_SHEET || {};
     const inp = $("input", form), btn = $("button", form), note = $(".testsms__note", form.parentElement) || $(".testsms__note");
     const num = inp.value.replace(/\D/g, "").slice(-10);
     const say = (m, ok) => { if (note) { note.textContent = m; note.className = "testsms__note " + (ok ? "is-ok" : "is-err"); } };
     if (!/^[6-9]\d{9}$/.test(num)) { say("Please enter a valid 10-digit Indian mobile number.", false); inp.focus(); return; }
     if (!T.url) {
+      if (GS.logTestSms !== false) saveToSheet({ source: "Free Test SMS", phone: "+91 " + num, service: "Test SMS", message: "Requested free test SMS (WhatsApp)" });
       window.open(wa(`Hi SMS Wala, please send a test SMS to +91 ${num}.`), "_blank", "noopener");
       say("Opening WhatsApp. Our team will send your test SMS right away.", true); return;
     }
@@ -516,17 +554,30 @@
         const r = await fetch(url, opts); const j = await r.json();
         if (j && typeof j.data === "string") msg = j.data; ok = j.success !== false;
       } catch (_) { /* browser hides the reply from other sites, but the request was still delivered */ }
-      if (ok) localStorage.setItem("sw_test", Date.now());
+      if (ok) {
+        localStorage.setItem("sw_test", Date.now());
+        if (GS.logTestSms !== false) saveToSheet({ source: "Free Test SMS", phone: "+91 " + num, service: "Test SMS", message: "Sent free test SMS" });
+      }
       say(msg, ok);
       document.dispatchEvent(new CustomEvent("sw:testsent", { detail: num }));
     } catch (err) { say("Couldn't send right now. Please try again or WhatsApp us.", false); }
     btn.disabled = false; btn.classList.remove("is-loading");
   }));
 
-  /* ---------------- Contact form → WhatsApp ---------------- */
+  /* ---------------- Contact form → Google Sheet + WhatsApp ---------------- */
   $("#contactForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = e.target, v = (n) => f.elements[n]?.value || "";
+    const f = e.target, v = (n) => (f.elements[n]?.value || "").trim();
+    const saved = saveToSheet({
+      source: "Contact Form",
+      name: v("name"),
+      phone: v("phone"),
+      email: v("email"),
+      service: v("service"),
+      message: v("msg"),
+    });
+    const note = $(".form__note", f);
+    if (note && saved) note.textContent = "Details saved! Opening WhatsApp with your details filled in.";
     window.open(wa(`Hi SMS Wala,\nName: ${v("name")}\nMobile: ${v("phone")}\nEmail: ${v("email")}\nService: ${v("service")}\n${v("msg")}`.trim()), "_blank", "noopener");
   });
 
@@ -749,6 +800,8 @@
                 <option>RCS Messaging</option>
                 <option>Voice Call & IVR</option>
                 <option>DLT Support</option>
+                <option>Website Development</option>
+                <option>Google My Business (GMB)</option>
                 <option>Other</option>
               </select>
             </div>
@@ -768,9 +821,11 @@
 
     document.body.appendChild(overlay);
 
-    const openPopup = () => {
+    const openPopup = (svc) => {
       const sheet = $("#menuSheet");
       if (sheet?.classList.contains("is-open")) closeSheet(sheet);
+      const sel = overlay.querySelector('select[name="service"]');
+      if (svc && sel && [...sel.options].some((o) => o.value === svc || o.text === svc)) sel.value = svc;
       overlay.classList.add("is-open");
       document.body.classList.add("no-scroll");
     };
@@ -778,7 +833,8 @@
     window.SW_QUOTE = openPopup;
 
     document.addEventListener("click", (e) => {
-      if (e.target.closest(".js-quote")) { e.preventDefault(); openPopup(); }
+      const qBtn = e.target.closest(".js-quote");
+      if (qBtn) { e.preventDefault(); openPopup(qBtn.dataset.service); }
       const cp = e.target.closest(".js-copy");
       if (cp) {
         const txt = cp.dataset.copy || "";
@@ -810,7 +866,7 @@
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("is-open")) closePopup(); });
 
-    // Form submit → WhatsApp
+    // Form submit → Google Sheet + WhatsApp
     const form = overlay.querySelector("#enquiryForm");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -823,6 +879,14 @@
         if (!v(n) || (n === "phone" && !/^[6-9]\d{9}$/.test(v(n)))) { f.classList.add("eq-err"); valid = false; }
       });
       if (!valid) return;
+      saveToSheet({
+        source: "Consultation Popup",
+        name: v("name"),
+        phone: "+91 " + v("phone"),
+        email: v("email"),
+        service: v("service"),
+        message: v("msg"),
+      });
       const msg = [
         "Hi SMS Wala, I'd like a free consultation.",
         "Name: " + v("name"),
@@ -832,6 +896,7 @@
         v("msg") ? "Message: " + v("msg") : "",
       ].filter(Boolean).join("\n");
       window.open(wa(msg), "_blank", "noopener");
+      form.reset();
       closePopup();
     });
   })();

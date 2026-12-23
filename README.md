@@ -22,6 +22,8 @@ A premium, multipage static website for SMS Wala. Plain HTML, CSS and JavaScript
 | `pricing.html` | Pricing calculator and plans |
 | `client-area.html` | Login launcher for all panels |
 | `contact.html` | Contact, map, quote form, payment options |
+| `privacy-policy.html` | Privacy Policy (data collection, cookies/Google Ads disclosures, DPDP/TRAI opt-out rights, grievance officer) |
+| `terms-conditions.html` | Terms &amp; Conditions (TRAI/DLT rules, pricing/GST billing, refund policy, platform disclaimers) |
 
 The top menu, footer and mobile tab bar are shared and live in `js/app.js`, so you change them in one place.
 
@@ -88,7 +90,7 @@ Upload only the website files. **Do not upload** `view-source_https___smswala.in
    - `CNAME` for `www` → `<your-username>.github.io`
 3. When DNS updates, tick **Enforce HTTPS**.
 
-Before switching, move WordPress to a subdomain (see "Send Test SMS" above) and keep your privacy policy and terms pages available.
+Before switching, move WordPress to a subdomain (see "Send Test SMS" above). Both `privacy-policy.html` and `terms-conditions.html` are included and linked in the footer.
 
 ## Preview locally
 

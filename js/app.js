@@ -200,7 +200,7 @@
       </div>
       <div class="footer__col">
         <h4>${icon("link")} Quick Links</h4>
-        ${[["about.html", "About Us"], ["pricing.html", "Pricing"], ["client-area.html", "Client Area"], ["contact.html", "Contact"], ["contact.html#pay", "Payment"]].map(([h, lbl]) => `<a href="${h}" class="footer__link"><span>${lbl}</span></a>`).join("")}
+        ${[["about.html", "About Us"], ["pricing.html", "Pricing"], ["client-area.html", "Client Area"], ["contact.html", "Contact"], ["contact.html#pay", "Payment"], ["privacy-policy.html", "Privacy Policy"], ["terms-conditions.html", "Terms &amp; Conditions"]].map(([h, lbl]) => `<a href="${h}" class="footer__link"><span>${lbl}</span></a>`).join("")}
       </div>
       <div class="footer__col footer__reach">
         <h4>${icon("pin")} Reach Us</h4>
@@ -230,6 +230,11 @@
         <span>© <span class="js-year"></span> SMSWALA. All rights reserved.</span>
         <span class="footer__sep" aria-hidden="true">|</span>
         <span class="footer__company">A venture of <strong>KINGFINITY 7 MARKETING HUB PRIVATE LIMITED</strong></span>
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-conditions.html">Terms &amp; Conditions</a>
+          <a href="terms-conditions.html#refund">Refund Policy</a>
+        </nav>
       </div>
     </div>
   </footer>`;
@@ -250,6 +255,11 @@
     <h5 class="menu-h">Services</h5>
     <div class="menu-list">${services.map((s) => `<a href="${s[0]}" style="--c:${s[4]}"><i>${icon(s[3])}</i>${s[1]}</a>`).join("")}</div>
     <div class="menu-cta"><a class="btn btn--primary btn--block js-wa">${icon("whatsapp")} Chat on WhatsApp</a></div>
+    <div class="menu-legal">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-conditions.html">Terms &amp; Conditions</a>
+      <a href="terms-conditions.html#refund">Refund Policy</a>
+    </div>
   </div></div>
   <a class="wa-float js-wa" aria-label="Chat on WhatsApp">${icon("whatsapp")}</a>`;
 
@@ -498,6 +508,18 @@
   $$(".faq details").forEach((d) => d.addEventListener("toggle", () => {
     if (d.open) $$(".faq details").forEach((o) => o !== d && (o.open = false));
   }));
+
+  /* ---------------- Legal TOC scroll highlight ---------------- */
+  const tocLinks = $$(".legal-toc a");
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    const sections = tocLinks.map((a) => document.getElementById((a.getAttribute("href") || "").slice(1))).filter(Boolean);
+    const setActive = (id) => tocLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + id));
+    const lio = new IntersectionObserver((entries) => {
+      const hit = entries.filter((en) => en.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (hit) setActive(hit.target.id);
+    }, { rootMargin: "-110px 0px -65% 0px", threshold: 0 });
+    sections.forEach((sec) => lio.observe(sec));
+  }
 
   /* ---------------- Google Sheets lead capture ---------------- */
   const saveToSheet = (data) => {
@@ -810,6 +832,10 @@
             <label>Your Message</label>
             <textarea name="msg" rows="2" placeholder="Tell us about your requirement..."></textarea>
           </div>
+          <label class="eq-consent">
+            <input type="checkbox" name="consent" required />
+            <span>I authorise SMS Wala to contact me via SMS, RCS, WhatsApp or call, and agree to the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> &amp; <a href="terms-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span>
+          </label>
           <button type="submit" class="enquiry-popup__submit">${icon("whatsapp")} Send Enquiry via WhatsApp</button>
           <div class="enquiry-popup__trust">
             <span>${icon("shield")} No spam</span>
@@ -878,6 +904,10 @@
         f.classList.remove("eq-err");
         if (!v(n) || (n === "phone" && !/^[6-9]\d{9}$/.test(v(n)))) { f.classList.add("eq-err"); valid = false; }
       });
+      const consentBox = form.elements["consent"];
+      const consentWrap = consentBox?.closest(".eq-consent");
+      consentWrap?.classList.remove("eq-err");
+      if (consentBox && !consentBox.checked) { consentWrap?.classList.add("eq-err"); valid = false; }
       if (!valid) return;
       saveToSheet({
         source: "Consultation Popup",

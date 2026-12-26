@@ -237,6 +237,8 @@ window.CLIENT_LOGOS = [
   { name: "Duratech Cement", logo: "assets/clients/duratech-cement.png" },
   { name: "Headmasters", logo: "assets/clients/headmasters.webp" },
   { name: "Octave Clothing", logo: "assets/clients/octave-clothing.webp" },
+  { name: "Desh Bhagat University", logo: "assets/clients/desh-bhagat-university.png" },
+  { name: "Haridwar University", logo: "assets/clients/haridwar-university.webp" },
 ];
 
 window.TESTIMONIALS = [
